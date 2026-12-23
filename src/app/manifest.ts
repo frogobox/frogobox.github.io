@@ -2,9 +2,9 @@ import type { MetadataRoute } from 'next'
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: 'Frogobox Media Indonesia',
+    name: 'PT Frogobox Media Indonesia',
     short_name: 'Frogobox',
-    description: 'Frogobox Media Indonesia - We Build Scalable Digital Solutions Beyond The Box',
+    description: 'PT Frogobox Media Indonesia (Frogobox / Frogobox ID) - We Build Scalable Digital Solutions Beyond The Box',
     start_url: '/',
     display: 'standalone',
     background_color: '#0b1120',

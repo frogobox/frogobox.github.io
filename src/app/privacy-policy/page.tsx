@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "Kebijakan Privasi | Frogobox",
-  description: "Kebijakan Privasi dan Perlindungan Data Pengguna Frogobox Media Indonesia.",
+  title: "Kebijakan Privasi | PT Frogobox Media Indonesia",
+  description: "Kebijakan Privasi dan Perlindungan Data Pengguna PT Frogobox Media Indonesia (Frogobox / Frogobox ID).",
 };
 
 export default function PrivacyPolicyPage() {
@@ -41,7 +41,7 @@ export default function PrivacyPolicyPage() {
           <section className="space-y-4">
             <h2 className="text-xl font-bold text-[var(--text-primary)]">1. Ringkasan Layanan</h2>
             <p className="text-[var(--text-secondary)] leading-relaxed">
-              Frogobox ID menyediakan aplikasi dan layanan perangkat lunak untuk pengguna umum dan klien bisnis. Seluruh layanan disediakan apa adanya (as is) dengan komitmen penuh terhadap privasi serta keamanan data pengguna.
+              PT Frogobox Media Indonesia (Frogobox / Frogobox ID) menyediakan aplikasi dan layanan perangkat lunak untuk pengguna umum dan klien bisnis. Seluruh layanan disediakan apa adanya (as is) dengan komitmen penuh terhadap privasi serta keamanan data pengguna.
             </p>
           </section>
 
@@ -93,10 +93,10 @@ export default function PrivacyPolicyPage() {
             <p className="text-[var(--text-secondary)] leading-relaxed">
               Jika ada pertanyaan seputar kebijakan privasi ini, silakan hubungi tim kami melalui email resmi di:{" "}
               <a
-                href="mailto:frogobox.official@gmail.com"
+                href="mailto:frogoboxmedia@gmail.com"
                 className="font-medium text-emerald-600 dark:text-emerald-400 underline underline-offset-2"
               >
-                frogobox.official@gmail.com
+                frogoboxmedia@gmail.com
               </a>
             </p>
           </section>

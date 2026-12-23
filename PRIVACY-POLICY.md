@@ -1,6 +1,6 @@
 # Privacy Policy
 
-Frogobox ID built the all app as a Free app. This SERVICE is provided by Frogobox ID at no cost and is intended for use as is.
+PT Frogobox Media Indonesia (Frogobox / Frogobox ID) built this application as a Free app. This SERVICE is provided by PT Frogobox Media Indonesia at no cost and is intended for use as is.
 
 ## Information Collection and Use
 
@@ -44,4 +44,4 @@ We may update our Privacy Policy from time to time. Thus, you are advised to rev
 
 ## Contact Us
 
-If you have any questions or suggestions about our Privacy Policy, do not hesitate to contact us
+If you have any questions or suggestions about our Privacy Policy, do not hesitate to contact us at frogoboxmedia@gmail.com.

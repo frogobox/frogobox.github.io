@@ -1,31 +1,33 @@
-![](docs/image/screen-shoot.png?raw=true)
-## Company Profile Frogobox ID Website
-- App-ads.txt include
-- Privacy Policy include
+# PT Frogobox Media Indonesia — Official Website (`frogoboxmedia.com`)
 
-## Version Release
-This Is Latest Release
+Official company profile, portfolio showcase, privacy policy, `app-ads.txt`, and partnership proposal website for **PT Frogobox Media Indonesia** (Brand: **Frogobox / Frogobox ID**, Social Media: **Frogobox Media**).
 
-    $version_release = 1.0.0
+## Identitas Resmi
+- **Nama Perusahaan:** PT Frogobox Media Indonesia
+- **Nama Brand:** Frogobox / Frogobox ID
+- **Nama Media Sosial:** Frogobox Media
+- **Website:** https://frogoboxmedia.com
+- **Email Utama:** frogoboxmedia@gmail.com
+- **Email Founder:** faisalamircs@gmail.com *(Muhammad Faisal Amir)*
 
+## Tech Stack
+- **Framework:** Next.js 16 + React 19 + TypeScript
+- **Styling & Icons:** Tailwind CSS v4 + Lucide React
+- **PWA:** Serwist (`@serwist/next`)
+- **Localization:** Bilingual Indonesian (`src/data/site-id.json`) & English (`src/data/site-en.json`)
 
-## Colaborator
-Very open to anyone, I'll write your name under this, please contribute by sending an email to me
+## Key Routes
+- `/` — Company Profile, Services, Portfolio, Testimonials, Contact
+- `/business-plan` — Play Store & AdMob Partnership Proposal (9-slide deck + interactive simulator)
+- `/privacy-policy` — Official Privacy Policy
+- `/admin` — Content Management Panel
 
-- Mail To faisalamircs@gmail.com
-- Subject : Github _ [Github-Username-Account] _ [Language] _ [Repository-Name]
-- Example : Github_amirisback_kotlin_admob-helper-implementation
+## Development
+```bash
+npm install
+npm run dev
+npm run build
+```
 
-Name Of Contribute
-- Muhammad Faisal Amir
-- Waiting List
-- Waiting List
-
-Waiting for your contribute
-
-## Insipired
-- https://all-free-download.com/free-website-templates/download/profile_website_template_6891364.html
-
-## Attention !!!
-- Please enjoy and don't forget fork and give a star
-- Don't Forget Follow My Github Account
+## License
+Licensed under the Apache License 2.0. See [LICENSE](LICENSE) for details.

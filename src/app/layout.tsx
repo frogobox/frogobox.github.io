@@ -20,6 +20,9 @@ export const metadata: Metadata = {
   description: site.description,
   keywords: [
     "Frogobox",
+    "Frogobox ID",
+    "Frogobox Media",
+    "PT Frogobox Media Indonesia",
     "Frogobox Media Indonesia",
     "Frogobox Instagram",
     "@frogobox",
@@ -118,7 +121,8 @@ const jsonLd = [
     "@type": "Organization",
     "@id": `${site.url || "https://frogoboxmedia.com"}/#organization`,
     name: site.name,
-    alternateName: ["Frogobox", "Frogobox Media", "@frogobox"],
+    legalName: "PT Frogobox Media Indonesia",
+    alternateName: ["Frogobox", "Frogobox ID", "Frogobox Media", "@frogobox"],
     url: site.url || "https://frogoboxmedia.com",
     logo: `${site.url || "https://frogoboxmedia.com"}/images/logo-color.png`,
     description: site.description,
@@ -140,6 +144,7 @@ const jsonLd = [
     contactPoint: {
       "@type": "ContactPoint",
       telephone: "+6281357108568",
+      email: "frogoboxmedia@gmail.com",
       contactType: "customer service",
       areaServed: "ID",
       availableLanguage: ["Indonesian", "English"],
@@ -151,7 +156,7 @@ const jsonLd = [
     "@id": `${site.url || "https://frogoboxmedia.com"}/#website`,
     url: site.url || "https://frogoboxmedia.com",
     name: site.name,
-    alternateName: ["Frogobox Website", "Frogobox Media Indonesia"],
+    alternateName: ["Frogobox", "Frogobox ID", "PT Frogobox Media Indonesia"],
     publisher: {
       "@id": `${site.url || "https://frogoboxmedia.com"}/#organization`,
     },
@@ -168,7 +173,8 @@ const jsonLd = [
     address: {
       "@type": "PostalAddress",
       addressCountry: "ID",
-      addressLocality: "Indonesia",
+      addressRegion: "Jawa Timur",
+      addressLocality: "Probolinggo",
     },
     priceRange: "$$",
     sameAs: [

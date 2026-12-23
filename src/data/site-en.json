@@ -1,8 +1,8 @@
 {
   "site": {
-    "name": "Frogobox Media Indonesia",
+    "name": "PT Frogobox Media Indonesia",
     "tagline": "We Build Scalable Digital Solutions Beyond The Box",
-    "description": "Frogobox Media Indonesia is a leading IT consulting and software development company. We deliver scalable, secure, and innovative digital solutions that drive real business growth.",
+    "description": "PT Frogobox Media Indonesia (Frogobox / Frogobox ID) is a leading IT consulting and software development company. We deliver scalable, secure, and innovative digital solutions that drive real business growth.",
     "url": "https://frogoboxmedia.com",
     "logo": {
       "color": "/images/logo-color.png",
@@ -420,7 +420,7 @@
         "label": "Email"
       }
     ],
-    "copyright": "© 2026 Frogobox Media Indonesia. All rights reserved."
+    "copyright": "© 2026 PT Frogobox Media Indonesia. All rights reserved."
   },
   "ui": {
     "navServices": "Services",
