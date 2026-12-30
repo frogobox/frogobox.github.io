@@ -9,21 +9,21 @@
     "lint": "eslint"
   },
   "dependencies": {
-    "@serwist/next": "^9.5.12",
-    "lucide-react": "^1.48.0",
-    "next": "16.2.3",
-    "react": "19.2.4",
-    "react-dom": "19.2.4",
-    "serwist": "^9.5.12"
+    "@serwist/next": "^9.6.0",
+    "lucide-react": "^1.97.0",
+    "next": "16.5.3",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "serwist": "^9.6.0"
   },
   "devDependencies": {
-    "@tailwindcss/postcss": "^4.3.3",
+    "@tailwindcss/postcss": "^4.3.5",
     "@types/node": "^20.19.43",
-    "@types/react": "^19.2.18",
-    "@types/react-dom": "^19.2.5",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
     "eslint": "^9.39.5",
-    "eslint-config-next": "16.2.3",
-    "tailwindcss": "^4.3.3",
+    "eslint-config-next": "16.5.3",
+    "tailwindcss": "^4.3.5",
     "typescript": "^5.9.3"
   }
 }
