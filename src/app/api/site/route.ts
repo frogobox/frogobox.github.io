@@ -1,9 +1,29 @@
 import { NextResponse } from "next/server";
+import { execSync } from "child_process";
 import fs from "fs";
 import path from "path";
-import { execSync } from "child_process";
+import siteEn from "@/data/site-en.json";
+import siteId from "@/data/site-id.json";
+
+const BUNDLED_DATA = { en: siteEn, id: siteId };
+
+const DATA_FILES = {
+  en: path.join(process.cwd(), "src/data/site-en.json"),
+  id: path.join(process.cwd(), "src/data/site-id.json"),
+};
+const DEFAULT_FILE = path.join(process.cwd(), "src/data/site.json");
+
+type Lang = keyof typeof DATA_FILES;
+
+const devMode = process.env.NODE_ENV === "development";
+
+function getLang(request: Request): Lang | null {
+  const lang = new URL(request.url).searchParams.get("lang") ?? "en";
+  return lang === "en" || lang === "id" ? lang : null;
+}
 
 function getCurrentBranch(): string {
+  if (process.env.VERCEL_GIT_COMMIT_REF) return process.env.VERCEL_GIT_COMMIT_REF;
   try {
     return execSync("git branch --show-current", { encoding: "utf-8" }).trim();
   } catch {
@@ -11,88 +31,42 @@ function getCurrentBranch(): string {
   }
 }
 
-function isDevMode(): boolean {
-  const branch = getCurrentBranch();
-  const devBranches = ["dev", "development", "develop"];
-  const isDev = process.env.NODE_ENV === "development";
-  const isDevBranch = devBranches.includes(branch.toLowerCase());
-  return isDev || isDevBranch;
-}
-
-function gitCommitAndPush(message: string, lang: string): { success: boolean; error?: string } {
-  try {
-    const cwd = process.cwd();
-    execSync(`git add data/site-${lang}.json`, { cwd, encoding: "utf-8" });
-    if (lang === "en") {
-      execSync("git add data/site.json", { cwd, encoding: "utf-8" });
-    }
-    execSync(`git commit -m "${message}"`, { cwd, encoding: "utf-8" });
-    execSync("git push origin master", { cwd, encoding: "utf-8" });
-    return { success: true };
-  } catch (err) {
-    return { success: false, error: String(err) };
-  }
-}
-
 export async function GET(request: Request) {
+  const lang = getLang(request);
+  if (!lang) return NextResponse.json({ error: "Unsupported language" }, { status: 400 });
+
   try {
-    const { searchParams } = new URL(request.url);
-    const lang = searchParams.get("lang") || "en";
-    const dataPath = path.join(process.cwd(), "data", `site-${lang}.json`);
-    
-    let raw;
-    if (fs.existsSync(dataPath)) {
-      raw = fs.readFileSync(dataPath, "utf-8");
-    } else {
-      raw = fs.readFileSync(path.join(process.cwd(), "data", "site.json"), "utf-8");
-    }
-    
-    const data = JSON.parse(raw);
-    const branch = getCurrentBranch();
-    const devMode = isDevMode();
-    return NextResponse.json({ data, branch, devMode });
+    // Read from disk in development so a reload shows what was just saved.
+    const data = devMode
+      ? JSON.parse(fs.readFileSync(/* turbopackIgnore: true */ DATA_FILES[lang], "utf-8"))
+      : BUNDLED_DATA[lang];
+    return NextResponse.json({ data, branch: getCurrentBranch(), devMode });
   } catch (err) {
-    return NextResponse.json({ error: String(err) }, { status: 500 });
+    console.error(err);
+    return NextResponse.json({ error: "Could not read site data" }, { status: 500 });
   }
 }
 
 export async function PUT(request: Request) {
+  // There is no login, so saving must never be possible on a deployed site.
+  if (!devMode) {
+    return NextResponse.json({ error: "Saving is only available in development" }, { status: 403 });
+  }
+
+  const lang = getLang(request);
+  if (!lang) return NextResponse.json({ error: "Unsupported language" }, { status: 400 });
+
   try {
-    const { searchParams } = new URL(request.url);
-    const lang = searchParams.get("lang") || "en";
-    const dataPath = path.join(process.cwd(), "data", `site-${lang}.json`);
-
-    const body = await request.json();
-    const { data, commitMessage } = body;
-
-    if (!data) {
+    const { data } = await request.json();
+    if (!data || typeof data !== "object" || Array.isArray(data)) {
       return NextResponse.json({ error: "No data provided" }, { status: 400 });
     }
 
-    // Write localized file
-    fs.writeFileSync(dataPath, JSON.stringify(data, null, 2) + "\n", "utf-8");
+    const json = JSON.stringify(data, null, 2) + "\n";
+    fs.writeFileSync(DATA_FILES[lang], json, "utf-8");
+    if (lang === "en") fs.writeFileSync(DEFAULT_FILE, json, "utf-8");
 
-    // For English, also write to default site.json for static metadata compat
-    if (lang === "en") {
-      const defaultPath = path.join(process.cwd(), "data", "site.json");
-      fs.writeFileSync(defaultPath, JSON.stringify(data, null, 2) + "\n", "utf-8");
-    }
-
-    const devMode = isDevMode();
-    let gitResult = null;
-
-    // Only commit & push on production (master branch, not dev mode)
-    if (!devMode) {
-      const msg = commitMessage || `chore: update site-${lang}.json via CMS [${new Date().toISOString()}]`;
-      gitResult = gitCommitAndPush(msg, lang);
-    }
-
-    return NextResponse.json({
-      success: true,
-      devMode,
-      branch: getCurrentBranch(),
-      gitResult,
-    });
+    return NextResponse.json({ success: true });
   } catch (err) {
     return NextResponse.json({ error: String(err) }, { status: 500 });
   }
