@@ -471,7 +471,6 @@ export default function AdminPage() {
   const [toast, setToast] = useState<{ message: string; type: "success" | "error" | "info" } | null>(null);
   const [branch, setBranch] = useState("");
   const [devMode, setDevMode] = useState(false);
-  const [commitMessage, setCommitMessage] = useState("");
   const [originalData, setOriginalData] = useState<string>("");
   const [sidebarOpen, setSidebarOpen] = useState(true);
   const [selectedLang, setSelectedLang] = useState<"en" | "id">("en");
@@ -531,21 +530,13 @@ export default function AdminPage() {
       const res = await fetch(`/api/site?lang=${selectedLang}`, {
         method: "PUT",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ data, commitMessage: commitMessage || undefined }),
+        body: JSON.stringify({ data }),
       });
       const json = await res.json();
       if (json.error) throw new Error(json.error);
 
       setOriginalData(JSON.stringify(data));
-      setCommitMessage("");
-
-      if (json.devMode) {
-        showToast("✅ Saved locally (Dev Mode: no git commit)", "success");
-      } else if (json.gitResult?.success) {
-        showToast("✅ Saved & pushed to master!", "success");
-      } else {
-        showToast(`⚠️ Saved locally but git push failed: ${json.gitResult?.error}`, "error");
-      }
+      showToast("✅ Saved locally. Commit and push to publish.", "success");
     } catch (err) {
       showToast(`❌ Save failed: ${err}`, "error");
     } finally {
@@ -720,14 +711,14 @@ export default function AdminPage() {
           <button
             className="cms-btn-primary cms-save-btn"
             onClick={handleSave}
-            disabled={saving || !hasChanges}
+            disabled={!devMode || saving || !hasChanges}
           >
             {saving ? (
               <span className="cms-spinner-sm" />
             ) : (
               <IconSave />
             )}
-            {saving ? "Saving..." : devMode ? "Save (Local)" : "Save & Push"}
+            {saving ? "Saving..." : devMode ? "Save (Local)" : "Read-only"}
           </button>
         </div>
       </header>
@@ -750,21 +741,6 @@ export default function AdminPage() {
               </button>
             ))}
           </nav>
-
-          {/* Commit message - only visible on non-dev mode */}
-          {!devMode && (
-            <div className="cms-commit-section">
-              <label className="cms-label" style={{ fontSize: "0.7rem" }}>Commit Message</label>
-              <textarea
-                className="cms-input cms-textarea"
-                rows={2}
-                value={commitMessage}
-                onChange={(e) => setCommitMessage(e.target.value)}
-                placeholder="chore: update site content"
-                style={{ fontSize: "0.75rem" }}
-              />
-            </div>
-          )}
 
           <div className="cms-sidebar-footer">
             <button className="cms-btn-ghost" onClick={() => fetchData(selectedLang)}>

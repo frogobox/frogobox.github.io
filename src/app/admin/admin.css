@@ -216,11 +216,6 @@
   white-space: nowrap;
 }
 
-.cms-commit-section {
-  padding: 0.75rem;
-  border-top: 1px solid var(--cms-border);
-}
-
 .cms-sidebar-footer {
   padding: 0.75rem;
   border-top: 1px solid var(--cms-border);

@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Inter } from "next/font/google";
+import ServiceWorker from "@/components/ServiceWorker";
 import { getSiteMeta } from "@/lib/getData";
 import "./globals.css";
 
@@ -225,6 +226,7 @@ export default function RootLayout({
         />
       </head>
       <body className="min-h-full flex flex-col" suppressHydrationWarning>
+        <ServiceWorker />
         {children}
       </body>
     </html>

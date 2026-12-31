@@ -13,7 +13,7 @@ Official company profile, portfolio showcase, privacy policy, `app-ads.txt`, and
 ## Tech Stack
 - **Framework:** Next.js 16 + React 19 + TypeScript
 - **Styling & Icons:** Tailwind CSS v4 + Lucide React
-- **PWA:** Serwist (`@serwist/next`)
+- **PWA:** Serwist (`@serwist/turbopack`)
 - **Localization:** Bilingual Indonesian (`src/data/site-id.json`) & English (`src/data/site-en.json`)
 
 ## Key Routes
