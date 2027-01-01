@@ -1,11 +1,17 @@
 import type { Metadata, Viewport } from "next";
-import { Inter } from "next/font/google";
+import { Hanken_Grotesk, Jost } from "next/font/google";
 import ServiceWorker from "@/components/ServiceWorker";
 import { getSiteMeta } from "@/lib/getData";
 import "./globals.css";
 
-const inter = Inter({
-  variable: "--font-geist-sans",
+const body = Hanken_Grotesk({
+  variable: "--font-body",
+  subsets: ["latin"],
+  display: "swap",
+});
+
+const heading = Jost({
+  variable: "--font-heading",
   subsets: ["latin"],
   display: "swap",
 });
@@ -109,8 +115,8 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
-    { media: "(prefers-color-scheme: dark)", color: "#0b1120" },
+    { media: "(prefers-color-scheme: light)", color: "#0b2a23" },
+    { media: "(prefers-color-scheme: dark)", color: "#0b2a23" },
   ],
   width: "device-width",
   initialScale: 1,
@@ -203,7 +209,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${inter.variable} h-full antialiased`} suppressHydrationWarning>
+    <html lang="en" className={`${body.variable} ${heading.variable} h-full antialiased`} suppressHydrationWarning>
       <head>
         {/* Prevent FOUC for dark mode */}
         <script

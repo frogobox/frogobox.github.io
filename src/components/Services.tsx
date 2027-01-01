@@ -2,6 +2,7 @@
 
 import Icon from "./Icon";
 import AnimateOnScroll from "./AnimateOnScroll";
+import SectionHeader from "./SectionHeader";
 
 interface ServicesProps {
   data: {
@@ -20,40 +21,24 @@ export default function Services({ data }: ServicesProps) {
     <section
       id="services"
       aria-label={data.sectionTitle}
-      className="section-padding bg-[var(--bg-secondary)]"
+      className="section-padding bg-[var(--bg-primary)]"
     >
-      <div className="max-w-7xl mx-auto">
-        {/* Section Header without redundant pill */}
-        <AnimateOnScroll className="text-center mb-14">
-          <h2 className="text-2xl sm:text-4xl font-extrabold tracking-tight mb-3 text-[var(--text-primary)]">
-            {data.sectionTitle}
-          </h2>
-          <p className="text-base sm:text-lg max-w-2xl mx-auto text-[var(--text-secondary)]">
-            {data.sectionSubtitle}
-          </p>
-        </AnimateOnScroll>
+      <div className="shell">
+        <SectionHeader title={data.sectionTitle} subtitle={data.sectionSubtitle} />
 
-        {/* Services Grid with Structured Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <ul className="mt-14 border-b border-[var(--border-color)] lg:mt-20">
           {data.items.map((service, i) => (
-            <AnimateOnScroll key={i} animation="animate-fade-in-up">
-              <div className="card h-full flex flex-col justify-between">
-                <div>
-                  {/* Clean Icon Container with Unified Emerald Accent */}
-                  <div className="w-12 h-12 rounded-lg bg-emerald-500/10 dark:bg-emerald-500/15 border border-emerald-500/25 flex items-center justify-center text-emerald-600 dark:text-emerald-400 mb-5">
-                    <Icon name={service.icon} className="w-6 h-6" />
-                  </div>
-                  <h3 className="text-lg font-bold mb-2.5 text-[var(--text-primary)]">
-                    {service.title}
-                  </h3>
-                  <p className="text-sm leading-relaxed text-[var(--text-secondary)]">
-                    {service.description}
-                  </p>
-                </div>
-              </div>
-            </AnimateOnScroll>
+            <li key={i} className="border-t border-[var(--border-color)]">
+              <AnimateOnScroll className="grid gap-x-10 gap-y-4 py-9 md:grid-cols-[2.5rem_1fr_1fr] md:py-12">
+                <Icon name={service.icon} className="h-8 w-8 text-[var(--accent-text)]" />
+                <h3 className="display display-md max-w-[16em]">{service.title}</h3>
+                <p className="max-w-prose text-[var(--text-secondary)] text-pretty">
+                  {service.description}
+                </p>
+              </AnimateOnScroll>
+            </li>
           ))}
-        </div>
+        </ul>
       </div>
     </section>
   );

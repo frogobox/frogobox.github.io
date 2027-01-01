@@ -7,8 +7,8 @@ export default function manifest(): MetadataRoute.Manifest {
     description: 'PT Frogobox Media Indonesia (Frogobox / Frogobox ID) - We Build Scalable Digital Solutions Beyond The Box',
     start_url: '/',
     display: 'standalone',
-    background_color: '#0b1120',
-    theme_color: '#0b1120',
+    background_color: '#0b2a23',
+    theme_color: '#0b2a23',
     icons: [
       {
         src: '/icon-192x192.svg',

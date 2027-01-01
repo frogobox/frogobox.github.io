@@ -1,9 +1,9 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import Image from "next/image";
 import Link from "next/link";
 import ThemeToggle from "./ThemeToggle";
+import Emblem from "./Emblem";
 import Icon from "./Icon";
 import { useLanguage } from "@/lib/LanguageContext";
 
@@ -63,62 +63,44 @@ export default function Navbar() {
     }
   };
 
+  const desktopLinks = navLinks.filter((link) => link.href !== "#contact");
+
   return (
     <header
       id="navbar"
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-200 ${
-        scrolled
-          ? "glass card-shadow py-2.5"
-          : "bg-transparent py-4"
+      className={`lacquer fixed inset-x-0 top-0 z-50 border-b border-[var(--border-color)] transition-colors duration-300 ${
+        scrolled || mobileOpen ? "" : "!border-transparent !bg-transparent"
       }`}
     >
       <nav
         aria-label="Navigasi Utama"
-        className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between"
+        className={`shell flex items-center justify-between transition-[height] duration-300 ${
+          scrolled ? "h-16" : "h-20"
+        }`}
       >
-        {/* Logo */}
         <a
           href="#hero"
           onClick={(e) => {
             e.preventDefault();
+            setMobileOpen(false);
             window.scrollTo({ top: 0, behavior: "smooth" });
           }}
-          className="flex items-center gap-2.5 group"
+          className="flex min-h-11 items-center gap-3"
           aria-label="Frogobox Beranda"
         >
-          <div className="relative w-9 h-9">
-            <Image
-              src="/images/logo-color.png"
-              alt="Logo Frogobox"
-              fill
-              sizes="36px"
-              className="object-contain"
-              priority
-            />
-          </div>
-          <span
-            className={`font-bold text-base hidden sm:block transition-colors ${
-              scrolled ? "text-[var(--text-primary)]" : "text-white"
-            }`}
-          >
-            Frogobox
-          </span>
+          <Emblem className="w-8 text-[var(--accent-text)]" />
+          <span className="display text-xl max-[359px]:hidden">Frogobox</span>
         </a>
 
-        {/* Desktop Navigation */}
-        <div className="hidden lg:flex items-center gap-1">
-          {navLinks.map((link) =>
-            link.isRoute ? (
-              <Link
-                key={link.href}
-                href={link.href}
-                className={`px-3.5 py-1.5 rounded-md text-xs sm:text-sm font-semibold transition-colors flex items-center gap-1.5 ${
-                  scrolled
-                    ? "text-emerald-600 dark:text-emerald-400 hover:bg-emerald-500/10"
-                    : "text-emerald-300 hover:text-white hover:bg-white/10"
-                }`}
-              >
-                <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
+        <div className="hidden items-center gap-7 xl:flex">
+          {desktopLinks.map((link) => {
+            const style = `inline-flex min-h-11 items-center border-b cursor-pointer whitespace-nowrap text-[0.9375rem] transition-colors ${
+              activeSection === link.href
+                ? "border-[var(--accent-text)] text-[var(--text-primary)]"
+                : "border-transparent text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+            }`;
+            return link.isRoute ? (
+              <Link key={link.href} href={link.href} className={style}>
                 {link.label}
               </Link>
             ) : (
@@ -126,83 +108,64 @@ export default function Navbar() {
                 key={link.href}
                 type="button"
                 onClick={() => handleNavClick(link.href)}
-                className={`px-3.5 py-1.5 rounded-md text-xs sm:text-sm font-medium transition-colors cursor-pointer ${
-                  activeSection === link.href
-                    ? "text-emerald-600 bg-emerald-500/10 dark:text-emerald-400"
-                    : scrolled
-                      ? "text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-tertiary)]"
-                      : "text-white/80 hover:text-white hover:bg-white/10"
-                }`}
+                className={style}
               >
                 {link.label}
               </button>
-            )
-          )}
+            );
+          })}
         </div>
 
-        {/* Action Controls */}
-        <div className="flex items-center gap-2.5">
+        <div className="flex items-center gap-1">
           <ThemeToggle />
 
-          {/* Language Switcher */}
           <button
             type="button"
             onClick={() => setLanguage(language === "en" ? "id" : "en")}
-            className={`flex items-center gap-1 px-2.5 py-1 rounded-md text-xs font-semibold border transition-colors cursor-pointer ${
-              scrolled
-                ? "text-[var(--text-primary)] border-[var(--border-color)] hover:bg-[var(--bg-secondary)]"
-                : "text-white border-white/20 hover:bg-white/10"
-            }`}
+            className="flex min-h-11 cursor-pointer items-center gap-2 px-2 text-[0.9375rem] text-[var(--text-tertiary)]"
             aria-label={language === "en" ? "Ganti ke Bahasa Indonesia" : "Switch to English"}
           >
-            <span className={language === "en" ? "text-emerald-500" : ""}>EN</span>
-            <span className="opacity-40">|</span>
-            <span className={language === "id" ? "text-emerald-500" : ""}>ID</span>
+            <span className={language === "en" ? "text-[var(--accent-text)]" : ""}>EN</span>
+            <span className={language === "id" ? "text-[var(--accent-text)]" : ""}>ID</span>
           </button>
 
-          {/* Contact Button */}
           <button
             type="button"
             onClick={() => handleNavClick("#contact")}
-            className="hidden md:inline-flex items-center justify-center px-4 py-2 rounded-md text-xs sm:text-sm font-semibold bg-emerald-600 hover:bg-emerald-700 text-white transition-colors cursor-pointer"
+            className="btn-secondary ml-3 !hidden !min-h-11 !px-5 !py-2 md:!inline-flex"
           >
-            {t.ui.contactUs || "Kontak Studio"}
+            {t.ui.contactUs}
           </button>
 
-          {/* Mobile Menu Toggle Button */}
           <button
             id="mobile-menu-toggle"
             type="button"
             onClick={() => setMobileOpen(!mobileOpen)}
-            className={`lg:hidden p-2 rounded-md transition-colors ${
-              scrolled
-                ? "text-[var(--text-primary)] hover:bg-[var(--bg-tertiary)]"
-                : "text-white hover:bg-white/10"
-            }`}
-            aria-label="Buka menu navigasi"
+            className="-mr-2.5 flex h-11 w-11 cursor-pointer items-center justify-center xl:hidden"
+            aria-label={mobileOpen ? "Tutup menu navigasi" : "Buka menu navigasi"}
             aria-expanded={mobileOpen}
+            aria-controls="mobile-menu"
           >
-            <Icon name={mobileOpen ? "close" : "menu"} className="w-6 h-6" />
+            <Icon name={mobileOpen ? "close" : "menu"} className="h-6 w-6" />
           </button>
         </div>
       </nav>
 
-      {/* Mobile Menu Dropdown */}
-      <div
-        className={`lg:hidden transition-all duration-200 overflow-hidden ${
-          mobileOpen ? "max-h-96 opacity-100" : "max-h-0 opacity-0"
-        }`}
-      >
-        <div className="px-4 pt-2 pb-4 space-y-1.5 bg-[var(--bg-card)] border border-[var(--border-color)] mt-2 mx-4 rounded-xl shadow-lg">
-          {navLinks.map((link) =>
-            link.isRoute ? (
+      {mobileOpen && (
+        <div
+          id="mobile-menu"
+          className="shell animate-fade-in max-h-[calc(100dvh-5rem)] overflow-y-auto pb-8 xl:hidden"
+        >
+          {navLinks.map((link) => {
+            const style =
+              "display flex min-h-14 w-full cursor-pointer items-center border-t border-[var(--border-color)] text-left text-xl transition-colors hover:text-[var(--accent-text)]";
+            return link.isRoute ? (
               <Link
                 key={link.href}
                 href={link.href}
                 onClick={() => setMobileOpen(false)}
-                className="w-full text-left px-3.5 py-2 rounded-md text-sm font-semibold transition-colors flex items-center gap-2 text-emerald-600 dark:text-emerald-400 hover:bg-emerald-500/10"
+                className={style}
               >
-                <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
                 {link.label}
               </Link>
             ) : (
@@ -210,25 +173,14 @@ export default function Navbar() {
                 key={link.href}
                 type="button"
                 onClick={() => handleNavClick(link.href)}
-                className={`w-full text-left px-3.5 py-2 rounded-md text-sm font-medium transition-colors ${
-                  activeSection === link.href
-                    ? "text-emerald-600 bg-emerald-500/10 dark:text-emerald-400"
-                    : "text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-secondary)]"
-                }`}
+                className={style}
               >
                 {link.label}
               </button>
-            )
-          )}
-          <button
-            type="button"
-            onClick={() => handleNavClick("#contact")}
-            className="w-full btn-primary text-xs sm:text-sm mt-2"
-          >
-            {t.ui.contactUs || "Kontak Studio"}
-          </button>
+            );
+          })}
         </div>
-      </div>
+      )}
     </header>
   );
 }
