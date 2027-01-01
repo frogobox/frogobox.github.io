@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Image from "next/image";
 import AnimateOnScroll from "./AnimateOnScroll";
+import Illustration from "./Illustration";
 import SectionHeader from "./SectionHeader";
 import { useLanguage } from "@/lib/LanguageContext";
 
@@ -164,7 +165,10 @@ export default function Portfolio({ data }: PortfolioProps) {
       className="section-padding bg-[var(--bg-primary)]"
     >
       <div className="shell">
-        <SectionHeader title={data.sectionTitle} subtitle={data.sectionSubtitle} />
+        <div className="grid items-end gap-10 lg:grid-cols-[1fr_auto]">
+          <SectionHeader title={data.sectionTitle} subtitle={data.sectionSubtitle} />
+          <Illustration name="portfolio" className="w-full max-w-48 lg:mr-16 lg:w-72 lg:max-w-none" />
+        </div>
 
         <div className="mt-10 flex gap-x-7 overflow-x-auto border-b [scrollbar-width:none] border-[var(--border-color)] lg:mt-14">
           {categories.map((tab) => (

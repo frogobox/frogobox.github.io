@@ -37,14 +37,18 @@ Logo katak dipakai sebagai mask CSS (`.emblem`), sehingga bisa memakai warna apa
 
 Hero selalu memakai video YouTube sebagai latar penuh, dengan lapisan hijau tua agar teks terbaca.
 
-## 4. Bentuk dan tata letak
+## 4. Ilustrasi
+
+Tiap bagian beranda punya satu gambar isometrik dari `src/components/Illustration.tsx`: lapisan layanan, kolom yang tumbuh, deretan layar, panel percakapan, dan surat yang keluar dari kotak katak. Semuanya memakai proyeksi dan nada warna yang sama (`.illustration` di `globals.css`). Kuningan hanya untuk satu atau dua bidang per gambar. Hero dan CTA tidak memakai ilustrasi karena sudah punya video dan emblem.
+
+## 5. Bentuk dan tata letak
 
 - Sudut `2px` untuk tombol dan kontrol. Ikon aplikasi mempertahankan sudut khas Android.
 - Isi tidak dibungkus kartu. Pemisahnya adalah ruang, garis tipis, dan pergantian latar.
 - Portofolio mengikuti jenis karyanya: situs web sebagai gambar besar, aplikasi sebagai ikon, sumber terbuka sebagai daftar.
 - Lebar isi diatur `.shell`, jarak bagian diatur `.section-padding`.
 
-## 5. Gerak
+## 6. Gerak
 
 - Judul hero muncul sekali saat halaman dibuka; bagian lain muncul sekali saat digulir.
 - Hover hanya mengubah warna atau garis.

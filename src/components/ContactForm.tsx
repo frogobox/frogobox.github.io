@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import AnimateOnScroll from "./AnimateOnScroll";
+import Illustration from "./Illustration";
 import SectionHeader from "./SectionHeader";
 import { useLanguage } from "@/lib/LanguageContext";
 
@@ -146,7 +147,8 @@ export default function ContactForm({ data }: ContactFormProps) {
         </AnimateOnScroll>
       </div>
 
-      <div className="shell mt-16 lg:mt-24">
+      <div className="shell mt-16 grid items-center gap-10 lg:mt-24 lg:grid-cols-[5fr_7fr] lg:gap-20">
+        <Illustration name="contact" className="w-full max-w-52 lg:max-w-80" />
         <iframe
           src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d63196.48!2d113.18!3d-7.75!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2dd7d59a1a6fba2f%3A0xfaa2a913fff5b024!2sProbolinggo%2C+East+Java%2C+Indonesia!5e0!3m2!1sen!2sus!4v1"
           className="h-72 w-full border-0 grayscale lg:h-96"
