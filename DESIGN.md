@@ -1,95 +1,50 @@
-# DESIGN.md - Frogobox Design Direction & Style System
+# DESIGN.md - Arah Desain Frogobox
 
-> **Brand Identity:** Frogobox — Independent Software Engineering Studio & Creative Technology Lab  
-> **Author:** Angel (`angel_uiux`), UI/UX Designer  
-> **Dial:** ENERGY 2 / RHYTHM 2 / MOTION 1  
-> **Anti-Slop Standard:** Craft-First, No Buzzwords, No AI Tell Patterns, Purposeful Techniques Only  
+> **Identitas:** Frogobox, studio rekayasa perangkat lunak (PT Frogobox Media Indonesia)
+> **Arah:** mewah lewat pengendalian. Hijau lak yang dalam, aksen kuningan, tipografi besar, ruang lega.
+> **Dial:** ENERGY 2 / RHYTHM 2 / MOTION 1
 
----
+Kemewahan di situs ini datang dari proporsi, bahan, dan ketelitian, bukan dari ornamen. Kalau ragu, kurangi.
 
-## 1. Brand Soul & Personality
+## 1. Warna
 
-Frogobox dibangun dengan etos rekayasa perangkat lunak mandiri, presisi teknis, dan keterbukaan open-source (terbukti dari jutaan unduhan aplikasi Android, Frogo SDK, dan template pengembangan). Desain tidak boleh terlihat seperti template landing page AI yang generik dengan gradien ungu neon dan kapsul berkedip. Sebaliknya, identitas visualnya harus memancarkan:
-- **Teknis & Terpercaya:** Lugas, terstruktur, menampilkan kode dan hasil karya riil.
-- **Modern & Berbobot:** Menggunakan kontras tajam, garis grid mikro halus, tipografi proporsional, dan ruang kosong terencana.
-- **Karakter Alami Studio:** Mengadopsi aksen hijau katak (*Frogobox Emerald*) yang hidup namun matang, dipadukan dengan dasar monokrom slate.
+Token ada di `src/app/globals.css`. Jangan memakai kelas warna bawaan Tailwind (`slate`, `emerald`, dan lain-lain) di halaman publik.
 
----
+| Peran | Terang | Gelap |
+|---|---|---|
+| Latar utama `--bg-primary` | `#f4f7f5` | `#061c17` |
+| Latar selang-seling `--bg-secondary` | `#e9efec` | `#0b2a23` |
+| Teks utama `--text-primary` | `#0b2a23` | `#eef4f1` |
+| Teks sekunder `--text-secondary` | `#3d5a50` | `#b7c9c2` |
+| Aksen `--accent-text` | `#6c5330` | `#cdb277` |
 
-## 2. Liveliness Dials (Anti-Slop Part 3)
+- **Ink** (`ink-50` s.d. `ink-950`): netral yang diwarnai hijau katak Frogobox.
+- **Brass** (`brass-200` s.d. `brass-950`): satu-satunya aksen. Dipakai untuk aksi utama, garis bawah tautan, status aktif, dan emblem.
+- **`.lacquer`**: permukaan hijau tua yang sama di kedua tema, untuk navbar, hero, CTA, dan footer.
+- Tidak ada gradien warna-warni atau glow. Satu-satunya gradien adalah cahaya pada emblem.
 
-| Dial | Nilai | Definisi & Justifikasi |
-|------|-------|------------------------|
-| **ENERGY** | **2 (Balanced)** | Tampilan percaya diri dan profesional seperti studio engineering terkemuka. Tidak membosankan/steril, namun tidak heboh dengan partikel atau glow norak. |
-| **RHYTHM** | **2 (Balanced)** | Tata letak ritmis dengan variasi komposisi yang disengaja. Showcase studi kasus memiliki visual tersendiri, fitur teknis disusun dalam kartu berpola struktural, bukan bento grid acak. |
-| **MOTION** | **1 (Calm)** | Animasi interaktif yang tenang dan fungsional. Transisi hover halus (150ms-250ms), tanpa loop berulang, tanpa floating orbs tak berujung, patuh pada reduced motion. |
+## 2. Tipografi
 
----
+- **Marcellus** (`.display`): judul dan nama. Hanya satu ketebalan; jangan ditebalkan.
+- **Hanken Grotesk**: isi, tombol, label, formulir.
+- Angka `1` dan `0` pada Marcellus mirip huruf `I` dan `O`. Judul atau kutipan yang memuat angka penting memakai Hanken Grotesk.
+- Skala: `.display-xl` (hero, CTA), `.display-lg` (judul bagian), `.display-md` (judul butir).
+- Tanpa label kecil huruf kapital di atas judul bagian.
+- Jangan memakai karakter em dash.
 
-## 3. Color System & Palette (R-01, R-29)
+## 3. Emblem
 
-Membatasi palet aktif pada **2 warna inti netral + 1 warna aksen terarah**:
+Logo katak dipakai sebagai mask CSS (`.emblem`), sehingga bisa memakai warna apa pun. Versi besar (`.emblem-relief`) hanya muncul di hero dan CTA; cahayanya mengikuti kursor di hero.
 
-### Core Neutral (Light & Dark)
-- **Canvas Dark:** `#090d16` (Deep Midnight Slate) | **Canvas Light:** `#f8fafc` (Clean Crisp Slate)
-- **Surface Dark:** `#111827` (Card Surface) | **Surface Light:** `#ffffff` (Pure White Card)
-- **Border Dark:** `#1f293d` (Subtle boundary) | **Border Light:** `#e2e8f0` (Crisp light line)
-- **Text Primary Dark:** `#f8fafc` (96% contrast) | **Text Primary Light:** `#0f172a` (94% contrast)
-- **Text Secondary Dark:** `#94a3b8` (WCAG AA 4.8:1) | **Text Secondary Light:** `#475569` (WCAG AA 5.2:1)
+## 4. Bentuk dan tata letak
 
-### Studio Accent (Single Deliberate Accent)
-- **Frog Green / Emerald:** `#10b981` (Primary Accent)
-- **Emerald Hover / Darker:** `#059669`
-- **Emerald Subtle Tint:** `rgba(16, 185, 129, 0.08)` (Background tag atau badge status aktif)
+- Sudut `2px` untuk tombol dan kontrol. Ikon aplikasi mempertahankan sudut khas Android.
+- Isi tidak dibungkus kartu. Pemisahnya adalah ruang, garis tipis, dan pergantian latar.
+- Portofolio mengikuti jenis karyanya: situs web sebagai gambar besar, aplikasi sebagai ikon, sumber terbuka sebagai daftar.
+- Lebar isi diatur `.shell`, jarak bagian diatur `.section-padding`.
 
-### Aturan Penggunaan Warna:
-- **DILARANG:** Gradien biru-ke-ungu neon di seluruh teks atau background.
-- **DILARANG:** Mewarnai 4 kartu berbeda dengan 4 warna pelangi acak (misal: kartu 1 biru, kartu 2 hijau, kartu 3 oranye, kartu 4 ungu). Semua ikon kartu menggunakan palet aksen studio yang kohesif.
-- **DIPERBOLEHKAN:** Aksen emerald dipakai secara selektif pada elemen interaktif kunci (tombol aksi utama, tautan aktif, indikator status).
+## 5. Gerak
 
----
-
-## 4. Typography Hierarchy (R-06)
-
-Menggunakan tipe sans modern yang bersih dan memiliki karakter geometri netral: `Inter`, dipadukan dengan system fonts fallback.
-
-- **Display / H1:** 40px - 56px (Font-Extrabold, tracking-tight, line-height 1.15)
-- **H2 (Section Heading):** 28px - 36px (Font-Bold, tracking-tight, line-height 1.25)
-- **H3 (Card Title):** 18px - 20px (Font-SemiBold, line-height 1.35)
-- **Body Regular:** 15px - 16px (Font-Normal, line-height 1.6, tekstual nyaman dibaca)
-- **Caption / Meta:** 12px - 13px (Font-Medium, uppercase tracking-wide jika untuk label kategori teknis)
-
-### Aturan Tipografi:
-- **DILARANG:** Monospace ukuran besar hanya untuk gaya "terminal palsu".
-- **DILARANG:** Penggunaan karakter em dash (`—`). Gunakan tanda koma, titik dua, atau kurung.
-
----
-
-## 5. Spacing, Elevation & Component Shapes (R-10, R-11, R-12)
-
-- **Radius Scale:**
-  - Tombol & input: `8px` (rounded-lg)
-  - Kartu & kontainer: `12px` - `16px` (rounded-xl)
-  - Badge & tag: `6px` (rounded-md, bukan pill ekstrem)
-  - **DILARANG:** Menjadikan seluruh elemen berbentuk pil (`rounded-full`) untuk kartu, input, atau modal.
-- **Elevation / Shadow:**
-  - Kartu menggunakan elevasi minimal yang bertumpu pada batas garis halus (`border border-slate-200 dark:border-slate-800`).
-  - Efek hover menaikkan kontras border (`border-emerald-500/40`) dengan elevasi halus `0 4px 20px -2px rgba(0, 0, 0, 0.08)`.
-- **Glassmorphism Dose Cap:**
-  - Dibatasi **hanya 1 elemen**: sticky navigation bar atas (`backdrop-blur-md bg-white/80 dark:bg-slate-900/80`).
-  - Seluruh kartu konten, dropdown, dan formulir menggunakan latar solid agar kontras dan keterbacaan sempurna.
-
----
-
-## 6. One-Line Rationale for Every Major Decision (R-31)
-
-- **Mengapa memilih Slate & Emerald sebagai palet?**  
-  *Memberikan identitas studio teknologi yang matang, presisi, dan terhubung dengan warisan brand Frogobox tanpa bergantung pada gradien AI.*
-- **Mengapa tata letak Hero dibersihkan dari badge mengambang dan video overlay berat?**  
-  *Fokus langsung ke proposisi nilai utama Frogobox sebagai studio rekayasa aplikasi dan web tanpa distraksi elemen orbs palsu.*
-- **Mengapa kartu portofolio disusun dengan badge kategori fungsional?**  
-  *Memudahkan pengunjung mengidentifikasi jenis proyek (Mobile App, Web Platform, Open Source) secara nyata dan cepat.*
-- **Mengapa efek bayangan dan glow dikurangi?**  
-  *Agar hirarki visual ditentukan oleh konten dan kontras batas elemen, bukan oleh ilusi kartu melayang yang kabur.*
-- **Mengapa emoji di antarmuka dihapus dan diganti SVG?**  
-  *Menghilangkan kesan visual informal/AI template dan meningkatkan kejelasan simbolik serta konsistensi rendering lintas perangkat.*
+- Judul hero muncul sekali saat halaman dibuka; bagian lain muncul sekali saat digulir.
+- Hover hanya mengubah warna atau garis.
+- `prefers-reduced-motion` dihormati, termasuk tidak memuat film hero.

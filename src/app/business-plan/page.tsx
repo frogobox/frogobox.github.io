@@ -121,11 +121,11 @@ export default function BusinessPlanPage() {
   const shareP1 = Math.round(totalMonthly * 0.5);
 
   return (
-    <div className="bg-slate-950 text-slate-100 min-h-screen flex flex-col justify-between selection:bg-blue-600 selection:text-white overflow-x-hidden font-sans">
+    <div className="bg-ink-950 text-ink-100 min-h-screen flex flex-col justify-between selection:bg-brass-400 selection:text-ink-950 overflow-x-hidden font-sans">
       <style jsx global>{`
         @media print {
           body {
-            background: #0f172a !important;
+            background: #0b2a23 !important;
             color: white !important;
             -webkit-print-color-adjust: exact;
           }
@@ -143,19 +143,19 @@ export default function BusinessPlanPage() {
       `}</style>
 
       {/* TOP NAVIGATION / HEADER */}
-      <header className="no-print border-b border-slate-800/80 bg-slate-900/80 backdrop-blur-md sticky top-0 z-40 px-4 lg:px-8 py-3 flex items-center justify-between">
+      <header className="no-print border-b border-ink-800/80 bg-ink-900/80 backdrop-blur-md sticky top-0 z-40 px-4 lg:px-8 py-3 flex items-center justify-between">
         <div className="flex items-center gap-3">
-          <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-blue-600 to-emerald-500 flex items-center justify-center shadow-lg shadow-blue-500/20">
+          <div className="w-9 h-9 rounded-[2px] bg-ink-700 flex items-center justify-center shadow-lg">
             <Play className="w-5 h-5 text-white fill-current" />
           </div>
           <div>
             <h1 className="text-sm font-bold text-white tracking-wide flex items-center gap-2">
               PLAY STORE & ADMOB PARTNERSHIP
-              <span className="text-[10px] uppercase font-bold bg-emerald-500/10 text-emerald-400 border border-emerald-500/30 px-2 py-0.5 rounded-full">
+              <span className="text-[10px] uppercase font-bold bg-ink-500/10 text-ink-300 border border-ink-500/30 px-2 py-0.5 rounded-full">
                 Profit Share 50:50
               </span>
             </h1>
-            <p className="text-xs text-slate-400">
+            <p className="text-xs text-ink-400">
               Proposal Kemitraan Pengelolaan Akun & Aplikasi Android
             </p>
           </div>
@@ -163,18 +163,18 @@ export default function BusinessPlanPage() {
 
         {/* Slide Control & Quick Actions */}
         <div className="flex items-center gap-2 lg:gap-4">
-          <div className="hidden sm:flex items-center gap-1.5 bg-slate-800/90 rounded-lg px-3 py-1.5 border border-slate-700/60 text-xs text-slate-300">
-            <span className="text-slate-400">Slide:</span>
-            <span className="font-bold text-blue-400">{currentSlide}</span>
-            <span className="text-slate-500">/</span>
-            <span className="text-slate-400">{totalSlides}</span>
+          <div className="hidden sm:flex items-center gap-1.5 bg-ink-800/90 rounded-[2px] px-3 py-1.5 border border-ink-700/60 text-xs text-ink-300">
+            <span className="text-ink-400">Slide:</span>
+            <span className="font-bold text-brass-400">{currentSlide}</span>
+            <span className="text-ink-500">/</span>
+            <span className="text-ink-400">{totalSlides}</span>
           </div>
 
           <div className="flex items-center gap-1">
             <button
               onClick={prevSlide}
               disabled={currentSlide === 1}
-              className="p-2 rounded-lg bg-slate-800 hover:bg-slate-700 disabled:opacity-40 disabled:cursor-not-allowed text-slate-300 hover:text-white transition border border-slate-700"
+              className="p-2 rounded-[2px] bg-ink-800 hover:bg-ink-700 disabled:opacity-40 disabled:cursor-not-allowed text-ink-300 hover:text-white transition border border-ink-700"
               title="Slide Sebelumnya (Panah Kiri)"
             >
               <ChevronLeft className="w-4 h-4" />
@@ -182,24 +182,24 @@ export default function BusinessPlanPage() {
             <button
               onClick={nextSlide}
               disabled={currentSlide === totalSlides}
-              className="p-2 rounded-lg bg-blue-600 hover:bg-blue-500 disabled:opacity-40 disabled:cursor-not-allowed text-white transition shadow-md shadow-blue-600/30"
+              className="p-2 rounded-[2px] bg-brass-400 hover:bg-brass-300 disabled:opacity-40 disabled:cursor-not-allowed text-ink-950 transition shadow-md"
               title="Slide Selanjutnya (Panah Kanan / Spasi)"
             >
               <ChevronRight className="w-4 h-4" />
             </button>
           </div>
 
-          <div className="hidden md:flex items-center gap-2 border-l border-slate-700 pl-4">
+          <div className="hidden md:flex items-center gap-2 border-l border-ink-700 pl-4">
             <button
               onClick={() => setIsOverviewOpen(true)}
-              className="px-3 py-1.5 text-xs font-semibold rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 flex items-center gap-1.5 transition"
+              className="px-3 py-1.5 text-xs font-semibold rounded-[2px] bg-ink-800 hover:bg-ink-700 text-ink-200 border border-ink-700 flex items-center gap-1.5 transition"
             >
               <LayoutGrid className="w-3.5 h-3.5" />
               Daftar Slide
             </button>
             <button
               onClick={() => window.print()}
-              className="px-3 py-1.5 text-xs font-semibold rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 flex items-center gap-1.5 transition"
+              className="px-3 py-1.5 text-xs font-semibold rounded-[2px] bg-ink-800 hover:bg-ink-700 text-ink-200 border border-ink-700 flex items-center gap-1.5 transition"
             >
               <Printer className="w-3.5 h-3.5" />
               Cetak / PDF
@@ -212,29 +212,26 @@ export default function BusinessPlanPage() {
       <main className="flex-1 max-w-7xl w-full mx-auto p-4 sm:p-6 lg:p-8 flex flex-col justify-center">
         {/* ==================== SLIDE 1: COVER ==================== */}
         <section
-          className={`slide-container flex-col justify-between min-h-[580px] lg:min-h-[620px] rounded-3xl p-8 lg:p-12 bg-slate-900/70 backdrop-blur-xl relative overflow-hidden shadow-2xl border border-slate-700/60 transition-opacity duration-300 ${
+          className={`slide-container flex-col justify-between min-h-[580px] lg:min-h-[620px] rounded-[4px] p-8 lg:p-12 bg-ink-900/70 relative overflow-hidden border border-ink-700/60 transition-opacity duration-300 ${
             currentSlide === 1 ? "flex opacity-100" : "hidden opacity-0"
           }`}
         >
-          {/* Glow background */}
-          <div className="absolute -top-24 -right-24 w-96 h-96 bg-blue-600/20 rounded-full blur-3xl pointer-events-none"></div>
-          <div className="absolute -bottom-24 -left-24 w-96 h-96 bg-emerald-600/15 rounded-full blur-3xl pointer-events-none"></div>
 
           <div className="relative z-10 space-y-6">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-500/10 border border-blue-500/30 text-blue-400 text-xs font-bold tracking-wide uppercase">
-              <span className="w-2 h-2 rounded-full bg-blue-400 animate-pulse"></span>
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brass-500/10 border border-brass-500/30 text-brass-400 text-xs font-bold tracking-wide uppercase">
+              <span className="w-2 h-2 rounded-full bg-brass-400"></span>
               Peluang Kemitraan Digital 2026
             </div>
 
             <div className="space-y-3 max-w-3xl">
-              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight leading-tight">
+              <h2 className="text-3xl sm:text-4xl lg:text-5xl display text-white tracking-tight leading-tight">
                 Bisnis Aplikasi{" "}
-                <span className="bg-clip-text text-transparent bg-gradient-to-r from-blue-400 via-teal-300 to-emerald-400">
+                <span className="text-brass-400">
                   Google Play Store
                 </span>{" "}
                 & AdMob
               </h2>
-              <p className="text-base sm:text-lg text-slate-300 font-normal leading-relaxed">
+              <p className="text-base sm:text-lg text-ink-300 font-normal leading-relaxed">
                 Membangun mesin <i>passive income</i> digital berkelanjutan dengan model sinergi{" "}
                 <b>Profit Sharing 50% : 50%</b> dan{" "}
                 <b>Proteksi Garansi Keamanan 200%</b>.
@@ -244,108 +241,108 @@ export default function BusinessPlanPage() {
 
           {/* Feature highlight cards */}
           <div className="relative z-10 grid grid-cols-1 md:grid-cols-3 gap-4 lg:gap-6 mt-8">
-            <div className="p-5 rounded-2xl bg-slate-900/80 border border-slate-700/80 space-y-2 hover:border-blue-500/50 transition">
-              <div className="w-10 h-10 rounded-xl bg-blue-500/20 text-blue-400 flex items-center justify-center">
+            <div className="p-5 rounded-[4px] bg-ink-900/80 border border-ink-700/80 space-y-2 hover:border-brass-500/50 transition">
+              <div className="w-10 h-10 rounded-[2px] bg-brass-500/20 text-brass-400 flex items-center justify-center">
                 <Handshake className="w-5 h-5" />
               </div>
               <h3 className="font-bold text-white text-base">Bagi Hasil Adil 50:50</h3>
-              <p className="text-xs text-slate-400 leading-relaxed">
+              <p className="text-xs text-ink-400 leading-relaxed">
                 Hasil monetisasi iklan AdMob dibagi rata 50% untuk Anda & 50% untuk teknis operasional.
               </p>
             </div>
 
-            <div className="p-5 rounded-2xl bg-slate-900/80 border border-slate-700/80 space-y-2 hover:border-emerald-500/50 transition">
-              <div className="w-10 h-10 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center">
+            <div className="p-5 rounded-[4px] bg-ink-900/80 border border-ink-700/80 space-y-2 hover:border-ink-500/50 transition">
+              <div className="w-10 h-10 rounded-[2px] bg-ink-500/20 text-ink-300 flex items-center justify-center">
                 <Cpu className="w-5 h-5" />
               </div>
               <h3 className="font-bold text-white text-base">100% Dikelola Pihak Kedua</h3>
-              <p className="text-xs text-slate-400 leading-relaxed">
+              <p className="text-xs text-ink-400 leading-relaxed">
                 Riset pasar, pembuatan, upload 4 aplikasi/bulan, dan ASO dikerjakan sepenuhnya tanpa merepotkan Anda.
               </p>
             </div>
 
-            <div className="p-5 rounded-2xl bg-slate-900/80 border border-slate-700/80 space-y-2 hover:border-amber-500/50 transition">
-              <div className="w-10 h-10 rounded-xl bg-amber-500/20 text-amber-400 flex items-center justify-center">
+            <div className="p-5 rounded-[4px] bg-ink-900/80 border border-ink-700/80 space-y-2 hover:border-brass-500/50 transition">
+              <div className="w-10 h-10 rounded-[2px] bg-brass-500/20 text-brass-400 flex items-center justify-center">
                 <ShieldCheck className="w-5 h-5" />
               </div>
               <h3 className="font-bold text-white text-base">Garansi 200% ($50 USD)</h3>
-              <p className="text-xs text-slate-400 leading-relaxed">
+              <p className="text-xs text-ink-400 leading-relaxed">
                 Jika dalam 3 bulan tidak ada pencairan, Pihak Kedua wajib mengganti rugi 2x biaya daftar ($50 USD).
               </p>
             </div>
           </div>
 
           {/* Footer slide info */}
-          <div className="relative z-10 pt-6 border-t border-slate-800/80 flex flex-wrap items-center justify-between gap-4 text-xs text-slate-400">
+          <div className="relative z-10 pt-6 border-t border-ink-800/80 flex flex-wrap items-center justify-between gap-4 text-xs text-ink-400">
             <div className="flex items-center gap-4">
               <span className="flex items-center gap-1.5">
-                <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" /> Legal & Terverifikasi Google
+                <CheckCircle2 className="w-3.5 h-3.5 text-ink-300" /> Legal & Terverifikasi Google
               </span>
               <span className="flex items-center gap-1.5">
-                <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" /> Pencairan Rutin Tanggal 25
+                <CheckCircle2 className="w-3.5 h-3.5 text-ink-300" /> Pencairan Rutin Tanggal 25
               </span>
             </div>
-            <div className="text-slate-500 font-mono">Gunakan tombol panah ➔ atau Spasi untuk lanjut</div>
+            <div className="text-ink-500 font-mono">Gunakan tombol panah ➔ atau Spasi untuk lanjut</div>
           </div>
         </section>
 
         {/* ==================== SLIDE 2: KONSEP BISNIS ==================== */}
         <section
-          className={`slide-container flex-col justify-between min-h-[580px] lg:min-h-[620px] rounded-3xl p-8 lg:p-12 bg-slate-900/70 backdrop-blur-xl relative overflow-hidden shadow-2xl border border-slate-700/60 transition-opacity duration-300 ${
+          className={`slide-container flex-col justify-between min-h-[580px] lg:min-h-[620px] rounded-[4px] p-8 lg:p-12 bg-ink-900/70 relative overflow-hidden border border-ink-700/60 transition-opacity duration-300 ${
             currentSlide === 2 ? "flex opacity-100" : "hidden opacity-0"
           }`}
         >
           <div className="space-y-2">
-            <span className="text-xs font-bold uppercase tracking-wider text-blue-400">Pilar Kerjasama</span>
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-white">
+            <span className="text-xs font-bold uppercase tracking-wider text-brass-400">Pilar Kerjasama</span>
+            <h2 className="text-2xl sm:text-3xl font-medium tracking-tight text-white">
               Sinergi Pemilik Akun (Pihak 1) & Operator Teknis (Pihak 2)
             </h2>
-            <p className="text-sm text-slate-300">
+            <p className="text-sm text-ink-300">
               Konsep bisnis transparan di mana kedua belah pihak saling melengkapi untuk membangun aset digital bersama.
             </p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 my-6">
             {/* PIHAK PERTAMA */}
-            <div className="p-6 rounded-2xl bg-gradient-to-b from-blue-950/40 to-slate-900/90 border border-blue-500/40 space-y-4 relative">
+            <div className="p-6 rounded-[4px] bg-ink-950/50 border border-brass-500/40 space-y-4 relative">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-xl bg-blue-500/20 text-blue-400 flex items-center justify-center font-bold">
+                  <div className="w-10 h-10 rounded-[2px] bg-brass-500/20 text-brass-400 flex items-center justify-center font-bold">
                     01
                   </div>
                   <div>
                     <h3 className="font-bold text-white text-lg">Pihak Pertama</h3>
-                    <p className="text-xs text-blue-300">Investor / Pemilik Akun Play Store</p>
+                    <p className="text-xs text-brass-300">Investor / Pemilik Akun Play Store</p>
                   </div>
                 </div>
-                <span className="text-[11px] font-bold bg-blue-500/20 text-blue-300 border border-blue-400/30 px-2.5 py-1 rounded-full">
+                <span className="text-[11px] font-bold bg-brass-500/20 text-brass-300 border border-brass-400/30 px-2.5 py-1 rounded-full">
                   Modal $25 (Sekali)
                 </span>
               </div>
 
-              <ul className="space-y-3 text-xs sm:text-sm text-slate-300">
+              <ul className="space-y-3 text-xs sm:text-sm text-ink-300">
                 <li className="flex items-start gap-2.5">
-                  <Check className="w-4 h-4 text-blue-400 shrink-0 mt-0.5" />
+                  <Check className="w-4 h-4 text-brass-400 shrink-0 mt-0.5" />
                   <span>
                     Mendaftar akun Developer di <b>play.google.com/console/signup</b> (biaya $25 USD sekali seumur hidup).
                   </span>
                 </li>
                 <li className="flex items-start gap-2.5">
-                  <Check className="w-4 h-4 text-blue-400 shrink-0 mt-0.5" />
+                  <Check className="w-4 h-4 text-brass-400 shrink-0 mt-0.5" />
                   <span>Memegang penuh kepemilikan dan akses keamanan akun (aset milik Pihak 1).</span>
                 </li>
                 <li className="flex items-start gap-2.5">
-                  <Check className="w-4 h-4 text-blue-400 shrink-0 mt-0.5" />
+                  <Check className="w-4 h-4 text-brass-400 shrink-0 mt-0.5" />
                   <span>
                     Menerima bagi hasil bersih <b>50%</b> setiap tanggal 25 langsung ke rekening bank.
                   </span>
                 </li>
                 <li className="flex items-start gap-2.5">
-                  <Check className="w-4 h-4 text-blue-400 shrink-0 mt-0.5" />
+                  <Check className="w-4 h-4 text-brass-400 shrink-0 mt-0.5" />
                   <span>Mendapatkan pengembalian $25 USD pada pencairan profit perdana.</span>
                 </li>
                 <li className="flex items-start gap-2.5">
-                  <Check className="w-4 h-4 text-blue-400 shrink-0 mt-0.5" />
+                  <Check className="w-4 h-4 text-brass-400 shrink-0 mt-0.5" />
                   <span>
                     Terproteksi <b>Garansi Ganti Rugi $50 USD (200%)</b> bila 3 bulan tidak ada hasil.
                   </span>
@@ -354,45 +351,45 @@ export default function BusinessPlanPage() {
             </div>
 
             {/* PIHAK KEDUA */}
-            <div className="p-6 rounded-2xl bg-gradient-to-b from-emerald-950/40 to-slate-900/90 border border-emerald-500/40 space-y-4 relative">
+            <div className="p-6 rounded-[4px] bg-ink-950/50 border border-ink-500/40 space-y-4 relative">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center font-bold">
+                  <div className="w-10 h-10 rounded-[2px] bg-ink-500/20 text-ink-300 flex items-center justify-center font-bold">
                     02
                   </div>
                   <div>
                     <h3 className="font-bold text-white text-lg">Pihak Kedua</h3>
-                    <p className="text-xs text-emerald-300">Developer & Tech Manager</p>
+                    <p className="text-xs text-ink-200">Developer & Tech Manager</p>
                   </div>
                 </div>
-                <span className="text-[11px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 px-2.5 py-1 rounded-full">
+                <span className="text-[11px] font-bold bg-ink-500/20 text-ink-200 border border-ink-300/30 px-2.5 py-1 rounded-full">
                   100% Technical Work
                 </span>
               </div>
 
-              <ul className="space-y-3 text-xs sm:text-sm text-slate-300">
+              <ul className="space-y-3 text-xs sm:text-sm text-ink-300">
                 <li className="flex items-start gap-2.5">
-                  <Check className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
+                  <Check className="w-4 h-4 text-ink-300 shrink-0 mt-0.5" />
                   <span>Melakukan riset tren pasar & kata kunci pencarian (App Store Optimization).</span>
                 </li>
                 <li className="flex items-start gap-2.5">
-                  <Check className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
+                  <Check className="w-4 h-4 text-ink-300 shrink-0 mt-0.5" />
                   <span>
                     <b>Wajib membuat & upload minimal 4 aplikasi potensial baru</b> setiap bulannya.
                   </span>
                 </li>
                 <li className="flex items-start gap-2.5">
-                  <Check className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
+                  <Check className="w-4 h-4 text-ink-300 shrink-0 mt-0.5" />
                   <span>Mengintegrasikan SDK iklan Google AdMob (Banner, Interstitial, Reward Ads).</span>
                 </li>
                 <li className="flex items-start gap-2.5">
-                  <Check className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
+                  <Check className="w-4 h-4 text-ink-300 shrink-0 mt-0.5" />
                   <span>
                     Monitoring performa: <i>Unpublish</i> aplikasi macet dan mengganti dengan ide baru.
                   </span>
                 </li>
                 <li className="flex items-start gap-2.5">
-                  <Check className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
+                  <Check className="w-4 h-4 text-ink-300 shrink-0 mt-0.5" />
                   <span>
                     Mengirim rekap laporan bulanan resmi setiap <b>tanggal 1</b>.
                   </span>
@@ -401,81 +398,81 @@ export default function BusinessPlanPage() {
             </div>
           </div>
 
-          <div className="p-4 rounded-xl bg-slate-900 border border-slate-800 flex items-center justify-between text-xs text-slate-400">
+          <div className="p-4 rounded-[2px] bg-ink-900 border border-ink-800 flex items-center justify-between text-xs text-ink-400">
             <span className="flex items-center gap-2">
-              <Sparkles className="w-4 h-4 text-amber-400" /> Tidak diperlukan keahlian teknis dari Pihak Pertama, murni sistem pasif.
+              <Sparkles className="w-4 h-4 text-brass-400" /> Tidak diperlukan keahlian teknis dari Pihak Pertama, murni sistem pasif.
             </span>
-            <span className="font-semibold text-slate-300">Skema: 50% Pihak 1 | 50% Pihak 2</span>
+            <span className="font-semibold text-ink-300">Skema: 50% Pihak 1 | 50% Pihak 2</span>
           </div>
         </section>
 
         {/* ==================== SLIDE 3: POTENSI PENGHASILAN ==================== */}
         <section
-          className={`slide-container flex-col justify-between min-h-[580px] lg:min-h-[620px] rounded-3xl p-8 lg:p-12 bg-slate-900/70 backdrop-blur-xl relative overflow-hidden shadow-2xl border border-slate-700/60 transition-opacity duration-300 ${
+          className={`slide-container flex-col justify-between min-h-[580px] lg:min-h-[620px] rounded-[4px] p-8 lg:p-12 bg-ink-900/70 relative overflow-hidden border border-ink-700/60 transition-opacity duration-300 ${
             currentSlide === 3 ? "flex opacity-100" : "hidden opacity-0"
           }`}
         >
           <div className="space-y-2">
-            <span className="text-xs font-bold uppercase tracking-wider text-emerald-400">Proyeksi Finansial</span>
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-white">
+            <span className="text-xs font-bold uppercase tracking-wider text-ink-300">Proyeksi Finansial</span>
+            <h2 className="text-2xl sm:text-3xl font-medium tracking-tight text-white">
               Estimasi Penghasilan Berdasarkan Unduhan (AdMob)
             </h2>
-            <p className="text-sm text-slate-300">
+            <p className="text-sm text-ink-300">
               Penghasilan dihitung dari impresi & klik iklan yang tampil pada aplikasi aktif.
             </p>
           </div>
 
           {/* Table */}
-          <div className="overflow-x-auto my-4 rounded-2xl border border-slate-700 bg-slate-900/90 shadow-lg">
+          <div className="overflow-x-auto my-4 rounded-[4px] border border-ink-700 bg-ink-900/90 shadow-lg">
             <table className="w-full text-left text-xs sm:text-sm">
-              <thead className="bg-slate-800/80 text-slate-200 uppercase font-bold text-[11px] tracking-wider border-b border-slate-700">
+              <thead className="bg-ink-800/80 text-ink-200 uppercase font-bold text-[11px] tracking-wider border-b border-ink-700">
                 <tr>
                   <th className="px-5 py-3.5">Total Download</th>
                   <th className="px-5 py-3.5">Estimasi Pendapatan / Hari</th>
                   <th className="px-5 py-3.5">Estimasi / Bulan (30 Hari)</th>
-                  <th className="px-5 py-3.5 text-emerald-400 font-extrabold">Bagi Hasil Pihak 1 (50%)</th>
+                  <th className="px-5 py-3.5 text-ink-300 font-extrabold">Bagi Hasil Pihak 1 (50%)</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-800 text-slate-300">
-                <tr className="hover:bg-slate-800/50 transition">
+              <tbody className="divide-y divide-ink-800 text-ink-300">
+                <tr className="hover:bg-ink-800/50 transition">
                   <td className="px-5 py-3 font-semibold text-white flex items-center gap-2">
-                    <span className="w-2 h-2 rounded-full bg-slate-500"></span> 1.000 (1K)
+                    <span className="w-2 h-2 rounded-full bg-ink-500"></span> 1.000 (1K)
                   </td>
                   <td className="px-5 py-3">Rp 100 - Rp 500</td>
                   <td className="px-5 py-3">Rp 3.000 - Rp 15.000</td>
-                  <td className="px-5 py-3 font-bold text-emerald-400">Rp 1.500 - Rp 7.500</td>
+                  <td className="px-5 py-3 font-bold text-ink-300">Rp 1.500 - Rp 7.500</td>
                 </tr>
-                <tr className="hover:bg-slate-800/50 transition">
+                <tr className="hover:bg-ink-800/50 transition">
                   <td className="px-5 py-3 font-semibold text-white flex items-center gap-2">
-                    <span className="w-2 h-2 rounded-full bg-blue-500"></span> 5.000 (5K)
+                    <span className="w-2 h-2 rounded-full bg-brass-400"></span> 5.000 (5K)
                   </td>
                   <td className="px-5 py-3">Rp 500 - Rp 1.000</td>
                   <td className="px-5 py-3">Rp 15.000 - Rp 30.000</td>
-                  <td className="px-5 py-3 font-bold text-emerald-400">Rp 7.500 - Rp 15.000</td>
+                  <td className="px-5 py-3 font-bold text-ink-300">Rp 7.500 - Rp 15.000</td>
                 </tr>
-                <tr className="hover:bg-slate-800/50 transition">
+                <tr className="hover:bg-ink-800/50 transition">
                   <td className="px-5 py-3 font-semibold text-white flex items-center gap-2">
-                    <span className="w-2 h-2 rounded-full bg-indigo-500"></span> 10.000 (10K)
+                    <span className="w-2 h-2 rounded-full bg-brass-400"></span> 10.000 (10K)
                   </td>
                   <td className="px-5 py-3">Rp 1.000 - Rp 5.000</td>
                   <td className="px-5 py-3">Rp 30.000 - Rp 150.000</td>
-                  <td className="px-5 py-3 font-bold text-emerald-400">Rp 15.000 - Rp 75.000</td>
+                  <td className="px-5 py-3 font-bold text-ink-300">Rp 15.000 - Rp 75.000</td>
                 </tr>
-                <tr className="hover:bg-slate-800/50 transition">
+                <tr className="hover:bg-ink-800/50 transition">
                   <td className="px-5 py-3 font-semibold text-white flex items-center gap-2">
-                    <span className="w-2 h-2 rounded-full bg-amber-500"></span> 50.000 (50K)
+                    <span className="w-2 h-2 rounded-full bg-brass-500"></span> 50.000 (50K)
                   </td>
                   <td className="px-5 py-3">Rp 5.000 - Rp 50.000</td>
                   <td className="px-5 py-3">Rp 150.000 - Rp 1.500.000</td>
-                  <td className="px-5 py-3 font-bold text-emerald-400">Rp 75.000 - Rp 750.000</td>
+                  <td className="px-5 py-3 font-bold text-ink-300">Rp 75.000 - Rp 750.000</td>
                 </tr>
-                <tr className="bg-emerald-950/20 hover:bg-emerald-950/30 transition border-l-4 border-l-emerald-500">
+                <tr className="bg-ink-950/20 hover:bg-ink-950/30 transition border-l-4 border-l-ink-500">
                   <td className="px-5 py-3.5 font-bold text-white flex items-center gap-2">
-                    <span className="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span> 100.000 (100K)+
+                    <span className="w-2 h-2 rounded-full bg-ink-300 animate-ping"></span> 100.000 (100K)+
                   </td>
-                  <td className="px-5 py-3.5 font-semibold text-emerald-300">Rp 100.000 - Rp 150.000</td>
-                  <td className="px-5 py-3.5 font-semibold text-emerald-300">Rp 3.000.000 - Rp 4.500.000</td>
-                  <td className="px-5 py-3.5 font-extrabold text-emerald-400 text-base">
+                  <td className="px-5 py-3.5 font-semibold text-ink-200">Rp 100.000 - Rp 150.000</td>
+                  <td className="px-5 py-3.5 font-semibold text-ink-200">Rp 3.000.000 - Rp 4.500.000</td>
+                  <td className="px-5 py-3.5 font-extrabold text-ink-300 text-base">
                     Rp 1.500.000 - Rp 2.250.000
                   </td>
                 </tr>
@@ -484,15 +481,15 @@ export default function BusinessPlanPage() {
           </div>
 
           {/* Compound Effect Callout */}
-          <div className="p-4 rounded-2xl bg-amber-500/10 border border-amber-500/30 flex items-start gap-3 text-xs sm:text-sm text-slate-200">
-            <div className="p-2 rounded-lg bg-amber-500/20 text-amber-400 shrink-0">
+          <div className="p-4 rounded-[4px] bg-brass-500/10 border border-brass-500/30 flex items-start gap-3 text-xs sm:text-sm text-ink-200">
+            <div className="p-2 rounded-[2px] bg-brass-500/20 text-brass-400 shrink-0">
               <Layers className="w-5 h-5" />
             </div>
             <div className="space-y-1">
-              <h4 className="font-bold text-amber-300">
+              <h4 className="font-bold text-brass-300">
                 Efek Akumulasi Multi-Aplikasi (Portfolio Compound Effect)
               </h4>
-              <p className="text-slate-300 text-xs leading-relaxed">
+              <p className="text-ink-300 text-xs leading-relaxed">
                 Karena setiap bulan ditambahkan <b>4 aplikasi baru</b>, dalam 6 bulan akun akan memiliki{" "}
                 <b>24 aplikasi</b>. Penghasilan di atas adalah per aplikasi, bila memiliki beberapa aplikasi dengan
                 10k–50k download, akumulasi harian akan mencapai ratusan ribu rupiah per hari secara stabil.
@@ -500,33 +497,33 @@ export default function BusinessPlanPage() {
             </div>
           </div>
 
-          <div className="text-xs text-slate-400 flex items-center justify-between">
+          <div className="mt-4 text-xs text-ink-400 flex items-center justify-between gap-4">
             <span>*Syarat pencairan AdMob: Minimal saldo akumulasi $100 USD / ± Rp 1.300.000</span>
-            <span className="text-emerald-400 font-semibold">Bagi hasil 50% dicairkan setiap tanggal 25</span>
+            <span className="text-ink-300 font-semibold">Bagi hasil 50% dicairkan setiap tanggal 25</span>
           </div>
         </section>
 
         {/* ==================== SLIDE 4: PROOF / BUKTI NYATA ==================== */}
         <section
-          className={`slide-container flex-col justify-between min-h-[580px] lg:min-h-[620px] rounded-3xl p-8 lg:p-12 bg-slate-900/70 backdrop-blur-xl relative overflow-hidden shadow-2xl border border-slate-700/60 transition-opacity duration-300 ${
+          className={`slide-container flex-col justify-between min-h-[580px] lg:min-h-[620px] rounded-[4px] p-8 lg:p-12 bg-ink-900/70 relative overflow-hidden border border-ink-700/60 transition-opacity duration-300 ${
             currentSlide === 4 ? "flex opacity-100" : "hidden opacity-0"
           }`}
         >
           <div className="space-y-2">
-            <span className="text-xs font-bold uppercase tracking-wider text-blue-400">Track Record & Validasi</span>
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-white">
+            <span className="text-xs font-bold uppercase tracking-wider text-brass-400">Track Record & Validasi</span>
+            <h2 className="text-2xl sm:text-3xl font-medium tracking-tight text-white">
               Bukti Nyata Performa: Google AdMob & Play Store
             </h2>
-            <p className="text-sm text-slate-300">
+            <p className="text-sm text-ink-300">
               Bukan sekadar teori. Berikut adalah data riil performa aplikasi yang telah dikembangkan dan menghasilkan.
             </p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 my-4">
             {/* AdMob Screenshot Box */}
-            <div className="p-4 rounded-2xl bg-slate-900/90 border border-slate-700 flex flex-col justify-between space-y-3 group">
+            <div className="p-4 rounded-[4px] bg-ink-900/90 border border-ink-700 flex flex-col justify-between space-y-3 group">
               <div
-                className="overflow-hidden rounded-xl border border-slate-800 cursor-pointer relative"
+                className="overflow-hidden rounded-[2px] border border-ink-800 cursor-pointer relative"
                 onClick={() =>
                   setModalImage({
                     src: "/images/admob_proof.png",
@@ -549,13 +546,13 @@ export default function BusinessPlanPage() {
               <div className="space-y-1.5">
                 <div className="flex items-center justify-between">
                   <h3 className="font-bold text-white text-sm flex items-center gap-1.5">
-                    <BarChart3 className="w-4 h-4 text-blue-400" /> Dashboard AdMob Aktif
+                    <BarChart3 className="w-4 h-4 text-brass-400" /> Dashboard AdMob Aktif
                   </h3>
-                  <span className="text-[11px] font-bold text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded">
+                  <span className="text-[11px] font-bold text-ink-300 bg-ink-500/10 px-2 py-0.5 rounded">
                     Rp 3,59 Juta / Bulan
                   </span>
                 </div>
-                <ul className="text-xs text-slate-300 space-y-1">
+                <ul className="text-xs text-ink-300 space-y-1">
                   <li>• Penghasilan bulan lalu: <b>Rp 3,44 Juta</b></li>
                   <li>• Penghasilan bulan berjalan: <b>Rp 3,59 Juta</b></li>
                   <li>• Penghasilan harian stabil: <b>Rp 62.500 - Rp 129.000 / hari</b></li>
@@ -564,9 +561,9 @@ export default function BusinessPlanPage() {
             </div>
 
             {/* Playstore Screenshot Box */}
-            <div className="p-4 rounded-2xl bg-slate-900/90 border border-slate-700 flex flex-col justify-between space-y-3 group">
+            <div className="p-4 rounded-[4px] bg-ink-900/90 border border-ink-700 flex flex-col justify-between space-y-3 group">
               <div
-                className="overflow-hidden rounded-xl border border-slate-800 cursor-pointer relative"
+                className="overflow-hidden rounded-[2px] border border-ink-800 cursor-pointer relative"
                 onClick={() =>
                   setModalImage({
                     src: "/images/playstore_proof.png",
@@ -589,13 +586,13 @@ export default function BusinessPlanPage() {
               <div className="space-y-1.5">
                 <div className="flex items-center justify-between">
                   <h3 className="font-bold text-white text-sm flex items-center gap-1.5">
-                    <Smartphone className="w-4 h-4 text-emerald-400" /> Aplikasi Live 100K+ Download
+                    <Smartphone className="w-4 h-4 text-ink-300" /> Aplikasi Live 100K+ Download
                   </h3>
-                  <span className="text-[11px] font-bold text-blue-400 bg-blue-500/10 px-2 py-0.5 rounded">
+                  <span className="text-[11px] font-bold text-brass-400 bg-brass-500/10 px-2 py-0.5 rounded">
                     100K+ Downloads
                   </span>
                 </div>
-                <ul className="text-xs text-slate-300 space-y-1">
+                <ul className="text-xs text-ink-300 space-y-1">
                   <li>• Judul: <b>Kpop Demon : Piano Game</b> (Live di Play Store)</li>
                   <li>• Menghasilkan <b>Rp 803.000</b> hanya dalam 7 hari terakhir</li>
                   <li>• Rating 3.8★ dari ratusan ulasan organik</li>
@@ -604,152 +601,152 @@ export default function BusinessPlanPage() {
             </div>
           </div>
 
-          <div className="p-3.5 rounded-xl bg-blue-950/30 border border-blue-500/20 text-xs text-slate-300 flex items-center justify-between">
+          <div className="p-3.5 rounded-[2px] bg-brass-950/30 border border-brass-500/20 text-xs text-ink-300 flex items-center justify-between">
             <span className="flex items-center gap-2">
-              <Award className="w-4 h-4 text-blue-400" /> Sistem pembuatan game/aplikasi dan monetisasi sudah matang & terbukti menghasilkan.
+              <Award className="w-4 h-4 text-brass-400" /> Sistem pembuatan game/aplikasi dan monetisasi sudah matang & terbukti menghasilkan.
             </span>
-            <span className="text-blue-300 font-semibold">Proven System</span>
+            <span className="text-brass-300 font-semibold">Proven System</span>
           </div>
         </section>
 
         {/* ==================== SLIDE 5: ALUR KERJA ==================== */}
         <section
-          className={`slide-container flex-col justify-between min-h-[580px] lg:min-h-[620px] rounded-3xl p-8 lg:p-12 bg-slate-900/70 backdrop-blur-xl relative overflow-hidden shadow-2xl border border-slate-700/60 transition-opacity duration-300 ${
+          className={`slide-container flex-col justify-between min-h-[580px] lg:min-h-[620px] rounded-[4px] p-8 lg:p-12 bg-ink-900/70 relative overflow-hidden border border-ink-700/60 transition-opacity duration-300 ${
             currentSlide === 5 ? "flex opacity-100" : "hidden opacity-0"
           }`}
         >
           <div className="space-y-2">
-            <span className="text-xs font-bold uppercase tracking-wider text-blue-400">
+            <span className="text-xs font-bold uppercase tracking-wider text-brass-400">
               Standard Operating Procedure
             </span>
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-white">6 Tahapan Alur Kerja Kerjasama</h2>
-            <p className="text-sm text-slate-300">
+            <h2 className="text-2xl sm:text-3xl font-medium tracking-tight text-white">6 Tahapan Alur Kerja Kerjasama</h2>
+            <p className="text-sm text-ink-300">
               Langkah terstruktur dari pembukaan akun hingga penerimaan bagi hasil rutin.
             </p>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 my-4">
             {/* Step 1 */}
-            <div className="p-4 rounded-2xl bg-slate-900/90 border border-slate-700/80 space-y-2 hover:border-blue-500/50 transition">
+            <div className="p-4 rounded-[4px] bg-ink-900/90 border border-ink-700/80 space-y-2 hover:border-brass-500/50 transition">
               <div className="flex items-center justify-between">
-                <span className="w-8 h-8 rounded-lg bg-blue-500/20 text-blue-400 font-bold flex items-center justify-center text-xs">
+                <span className="w-8 h-8 rounded-[2px] bg-brass-500/20 text-brass-400 font-bold flex items-center justify-center text-xs">
                   01
                 </span>
-                <span className="text-[10px] font-bold text-slate-400 uppercase">Pihak Pertama</span>
+                <span className="text-[10px] font-bold text-ink-400 uppercase">Pihak Pertama</span>
               </div>
               <h3 className="font-bold text-white text-sm">Pendaftaran Akun Play Console</h3>
-              <p className="text-xs text-slate-400 leading-relaxed">
+              <p className="text-xs text-ink-400 leading-relaxed">
                 Pihak 1 mendaftar di <b>play.google.com/console/signup</b> dengan biaya resmi Google $25 USD (sekali seumur hidup).
               </p>
             </div>
 
             {/* Step 2 */}
-            <div className="p-4 rounded-2xl bg-slate-900/90 border border-slate-700/80 space-y-2 hover:border-blue-500/50 transition">
+            <div className="p-4 rounded-[4px] bg-ink-900/90 border border-ink-700/80 space-y-2 hover:border-brass-500/50 transition">
               <div className="flex items-center justify-between">
-                <span className="w-8 h-8 rounded-lg bg-blue-500/20 text-blue-400 font-bold flex items-center justify-center text-xs">
+                <span className="w-8 h-8 rounded-[2px] bg-brass-500/20 text-brass-400 font-bold flex items-center justify-center text-xs">
                   02
                 </span>
-                <span className="text-[10px] font-bold text-slate-400 uppercase">Pihak Kedua</span>
+                <span className="text-[10px] font-bold text-ink-400 uppercase">Pihak Kedua</span>
               </div>
               <h3 className="font-bold text-white text-sm">Riset & Upload 4 Apps / Bulan</h3>
-              <p className="text-xs text-slate-400 leading-relaxed">
+              <p className="text-xs text-ink-400 leading-relaxed">
                 Pihak 2 meriset tren, membuat aplikasi/game, menyematkan iklan AdMob, dan mengupload minimal 4 aplikasi setiap bulan.
               </p>
             </div>
 
             {/* Step 3 */}
-            <div className="p-4 rounded-2xl bg-slate-900/90 border border-slate-700/80 space-y-2 hover:border-blue-500/50 transition">
+            <div className="p-4 rounded-[4px] bg-ink-900/90 border border-ink-700/80 space-y-2 hover:border-brass-500/50 transition">
               <div className="flex items-center justify-between">
-                <span className="w-8 h-8 rounded-lg bg-blue-500/20 text-blue-400 font-bold flex items-center justify-center text-xs">
+                <span className="w-8 h-8 rounded-[2px] bg-brass-500/20 text-brass-400 font-bold flex items-center justify-center text-xs">
                   03
                 </span>
-                <span className="text-[10px] font-bold text-slate-400 uppercase">Pihak Kedua</span>
+                <span className="text-[10px] font-bold text-ink-400 uppercase">Pihak Kedua</span>
               </div>
               <h3 className="font-bold text-white text-sm">Optimasi & Pergantian Cepat</h3>
-              <p className="text-xs text-slate-400 leading-relaxed">
+              <p className="text-xs text-ink-400 leading-relaxed">
                 Jika ada aplikasi yang macet / trafik rendah, Pihak 2 langsung meng-<i>unpublish</i> dan menggantinya dengan aplikasi baru yang potensial.
               </p>
             </div>
 
             {/* Step 4 */}
-            <div className="p-4 rounded-2xl bg-slate-900/90 border border-slate-700/80 space-y-2 hover:border-amber-500/50 transition">
+            <div className="p-4 rounded-[4px] bg-ink-900/90 border border-ink-700/80 space-y-2 hover:border-brass-500/50 transition">
               <div className="flex items-center justify-between">
-                <span className="w-8 h-8 rounded-lg bg-amber-500/20 text-amber-400 font-bold flex items-center justify-center text-xs">
+                <span className="w-8 h-8 rounded-[2px] bg-brass-500/20 text-brass-400 font-bold flex items-center justify-center text-xs">
                   04
                 </span>
-                <span className="text-[10px] font-bold text-amber-400 uppercase">Tiap Tanggal 1</span>
+                <span className="text-[10px] font-bold text-brass-400 uppercase">Tiap Tanggal 1</span>
               </div>
               <h3 className="font-bold text-white text-sm">Laporan Bulanan Transparan</h3>
-              <p className="text-xs text-slate-400 leading-relaxed">
+              <p className="text-xs text-ink-400 leading-relaxed">
                 Pihak 2 mengirimkan rekap performa aplikasi, total download, dan estimasi saldo AdMob secara terbuka setiap tanggal 1.
               </p>
             </div>
 
             {/* Step 5 */}
-            <div className="p-4 rounded-2xl bg-slate-900/90 border border-slate-700/80 space-y-2 hover:border-emerald-500/50 transition">
+            <div className="p-4 rounded-[4px] bg-ink-900/90 border border-ink-700/80 space-y-2 hover:border-ink-500/50 transition">
               <div className="flex items-center justify-between">
-                <span className="w-8 h-8 rounded-lg bg-emerald-500/20 text-emerald-400 font-bold flex items-center justify-center text-xs">
+                <span className="w-8 h-8 rounded-[2px] bg-ink-500/20 text-ink-300 font-bold flex items-center justify-center text-xs">
                   05
                 </span>
-                <span className="text-[10px] font-bold text-emerald-400 uppercase">Tiap Tanggal 25</span>
+                <span className="text-[10px] font-bold text-ink-300 uppercase">Tiap Tanggal 25</span>
               </div>
               <h3 className="font-bold text-white text-sm">Pencairan Bagi Hasil (50:50)</h3>
-              <p className="text-xs text-slate-400 leading-relaxed">
+              <p className="text-xs text-ink-400 leading-relaxed">
                 Google mencairkan dana tiap tgl 21–25 (min. $100 / Rp 1,3jt). Hasil dibagi 50% & ditransfer ke rekening Pihak 1.
               </p>
             </div>
 
             {/* Step 6 */}
-            <div className="p-4 rounded-2xl bg-slate-900/90 border border-slate-700/80 space-y-2 hover:border-emerald-500/50 transition">
+            <div className="p-4 rounded-[4px] bg-ink-900/90 border border-ink-700/80 space-y-2 hover:border-ink-500/50 transition">
               <div className="flex items-center justify-between">
-                <span className="w-8 h-8 rounded-lg bg-emerald-500/20 text-emerald-400 font-bold flex items-center justify-center text-xs">
+                <span className="w-8 h-8 rounded-[2px] bg-ink-500/20 text-ink-300 font-bold flex items-center justify-center text-xs">
                   06
                 </span>
-                <span className="text-[10px] font-bold text-emerald-400 uppercase">Payout Perdana</span>
+                <span className="text-[10px] font-bold text-ink-300 uppercase">Payout Perdana</span>
               </div>
               <h3 className="font-bold text-white text-sm">Penggantian Biaya Awal $25</h3>
-              <p className="text-xs text-slate-400 leading-relaxed">
+              <p className="text-xs text-ink-400 leading-relaxed">
                 Biaya $25 pendaftaran pertama akan diganti 100% oleh Pihak 2 saat memperoleh pencairan profit pertama kali.
               </p>
             </div>
           </div>
 
-          <div className="p-3 rounded-xl bg-slate-900 border border-slate-800 text-xs text-slate-400 flex items-center justify-between">
+          <div className="p-3 rounded-[2px] bg-ink-900 border border-ink-800 text-xs text-ink-400 flex items-center justify-between">
             <span>Siklus berjalan otomatis setiap bulan tanpa menyita waktu harian Pihak Pertama.</span>
-            <span className="text-emerald-400 font-semibold">100% Hands-Free Investment</span>
+            <span className="text-ink-300 font-semibold">100% Hands-Free Investment</span>
           </div>
         </section>
 
         {/* ==================== SLIDE 6: GARANSI KEAMANAN ==================== */}
         <section
-          className={`slide-container flex-col justify-between min-h-[580px] lg:min-h-[620px] rounded-3xl p-8 lg:p-12 bg-slate-900/70 backdrop-blur-xl relative overflow-hidden shadow-2xl border border-slate-700/60 transition-opacity duration-300 ${
+          className={`slide-container flex-col justify-between min-h-[580px] lg:min-h-[620px] rounded-[4px] p-8 lg:p-12 bg-ink-900/70 relative overflow-hidden border border-ink-700/60 transition-opacity duration-300 ${
             currentSlide === 6 ? "flex opacity-100" : "hidden opacity-0"
           }`}
         >
           <div className="space-y-2">
-            <span className="text-xs font-bold uppercase tracking-wider text-amber-400">
+            <span className="text-xs font-bold uppercase tracking-wider text-brass-400">
               Proteksi & Jaminan Investor
             </span>
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-white">
+            <h2 className="text-2xl sm:text-3xl font-medium tracking-tight text-white">
               Garansi Keamanan 200% ($50 USD): Zero Financial Risk
             </h2>
-            <p className="text-sm text-slate-300">
+            <p className="text-sm text-ink-300">
               Komitmen penuh dari Pihak Kedua untuk memastikan investasi awal Anda 100% aman dan bebas risiko.
             </p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-12 gap-6 my-4">
             {/* Main Guarantee Hero Box (7 cols) */}
-            <div className="md:col-span-7 p-6 rounded-2xl bg-gradient-to-br from-amber-950/40 via-slate-900 to-slate-900 border-2 border-amber-500/50 flex flex-col justify-between space-y-4 shadow-xl">
+            <div className="md:col-span-7 p-6 rounded-[4px] bg-ink-950/50 border-2 border-brass-500/50 flex flex-col justify-between space-y-4 shadow-xl">
               <div className="space-y-3">
-                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 text-xs font-bold border border-amber-500/40">
+                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brass-500/20 text-brass-300 text-xs font-bold border border-brass-500/40">
                   <ShieldAlert className="w-4 h-4" /> KLAUSUL GARANSI GANTI RUGI 2X LIPAT
                 </div>
                 <h3 className="text-xl sm:text-2xl font-black text-white leading-tight">
                   Jika dalam 3 Bulan Tidak Ada Hasil, Pihak Kedua Wajib Membayar{" "}
-                  <span className="text-amber-400">$50 USD</span> (2x Lipat Biaya Daftar)!
+                  <span className="text-brass-400">$50 USD</span> (2x Lipat Biaya Daftar)!
                 </h3>
-                <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                <p className="text-xs sm:text-sm text-ink-300 leading-relaxed">
                   Apabila project mengalami kegagalan atau selama <b>3 bulan berturut-turut</b> tidak ada perkembangan dan
                   tidak pernah mencapai pencairan dari AdMob, maka{" "}
                   <b>Pihak Kedua wajib mengganti kerugian sebesar 2x lipat biaya pendaftaran Play Store ($50 USD / ± Rp 800.000)</b>{" "}
@@ -757,71 +754,71 @@ export default function BusinessPlanPage() {
                 </p>
               </div>
 
-              <div className="p-3.5 rounded-xl bg-slate-950/80 border border-amber-500/30 text-xs text-amber-200/90 font-medium">
+              <div className="p-3.5 rounded-[2px] bg-ink-950/80 border border-brass-500/30 text-xs text-brass-200/90 font-medium">
                 ✨ Plus: Akun Google Play Console yang sudah dibeli tetap 100% menjadi aset milik Pihak Pertama selamanya.
               </div>
             </div>
 
             {/* Protection Highlights (5 cols) */}
             <div className="md:col-span-5 flex flex-col justify-between gap-3">
-              <div className="p-4 rounded-2xl bg-slate-900/90 border border-slate-700/80 space-y-1 hover:border-blue-500/40 transition">
-                <div className="flex items-center gap-2 text-blue-400 font-bold text-xs">
+              <div className="p-4 rounded-[4px] bg-ink-900/90 border border-ink-700/80 space-y-1 hover:border-brass-500/40 transition">
+                <div className="flex items-center gap-2 text-brass-400 font-bold text-xs">
                   <Key className="w-4 h-4" /> Kontrol Aset Mutlak
                 </div>
-                <p className="text-xs text-slate-300">
+                <p className="text-xs text-ink-300">
                   Email dan kredensial utama dipegang penuh oleh Pihak Pertama. Tidak ada pengalihan kepemilikan aset.
                 </p>
               </div>
 
-              <div className="p-4 rounded-2xl bg-slate-900/90 border border-slate-700/80 space-y-1 hover:border-emerald-500/40 transition">
-                <div className="flex items-center gap-2 text-emerald-400 font-bold text-xs">
+              <div className="p-4 rounded-[4px] bg-ink-900/90 border border-ink-700/80 space-y-1 hover:border-ink-500/40 transition">
+                <div className="flex items-center gap-2 text-ink-300 font-bold text-xs">
                   <RefreshCw className="w-4 h-4" /> 100% Reimburse Modal $25
                 </div>
-                <p className="text-xs text-slate-300">
+                <p className="text-xs text-ink-300">
                   Begitu saldo AdMob cair perdana, biaya pendaftaran $25 dikembalikan penuh oleh Pihak Kedua.
                 </p>
               </div>
 
-              <div className="p-4 rounded-2xl bg-slate-900/90 border border-slate-700/80 space-y-1 hover:border-purple-500/40 transition">
-                <div className="flex items-center gap-2 text-purple-400 font-bold text-xs">
+              <div className="p-4 rounded-[4px] bg-ink-900/90 border border-ink-700/80 space-y-1 hover:border-brass-500/40 transition">
+                <div className="flex items-center gap-2 text-brass-400 font-bold text-xs">
                   <TrendingUp className="w-4 h-4" /> Potensi Profit Tanpa Batas
                 </div>
-                <p className="text-xs text-slate-300">
+                <p className="text-xs text-ink-300">
                   Risiko modal Rp 0 (karena digaransi), namun potensi passive income bisa mencapai jutaan rupiah per bulan.
                 </p>
               </div>
             </div>
           </div>
 
-          <div className="p-3 rounded-xl bg-slate-900 border border-slate-800 text-xs text-slate-400 text-center font-medium">
-            Kombinasi sempurna: <span className="text-amber-400 font-bold">Zero Financial Risk</span> +{" "}
-            <span className="text-emerald-400 font-bold">High Return Passive Income</span>.
+          <div className="p-3 rounded-[2px] bg-ink-900 border border-ink-800 text-xs text-ink-400 text-center font-medium">
+            Kombinasi sempurna: <span className="text-brass-400 font-bold">Zero Financial Risk</span> +{" "}
+            <span className="text-ink-300 font-bold">High Return Passive Income</span>.
           </div>
         </section>
 
         {/* ==================== SLIDE 7: SIMULATOR INTERAKTIF ==================== */}
         <section
-          className={`slide-container flex-col justify-between min-h-[580px] lg:min-h-[620px] rounded-3xl p-8 lg:p-12 bg-slate-900/70 backdrop-blur-xl relative overflow-hidden shadow-2xl border border-slate-700/60 transition-opacity duration-300 ${
+          className={`slide-container flex-col justify-between min-h-[580px] lg:min-h-[620px] rounded-[4px] p-8 lg:p-12 bg-ink-900/70 relative overflow-hidden border border-ink-700/60 transition-opacity duration-300 ${
             currentSlide === 7 ? "flex opacity-100" : "hidden opacity-0"
           }`}
         >
           <div className="space-y-2">
-            <span className="text-xs font-bold uppercase tracking-wider text-emerald-400">Tools Interaktif</span>
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-white">
+            <span className="text-xs font-bold uppercase tracking-wider text-ink-300">Tools Interaktif</span>
+            <h2 className="text-2xl sm:text-3xl font-medium tracking-tight text-white">
               Simulasi Interaktif Profit Sharing 50:50
             </h2>
-            <p className="text-sm text-slate-300">
+            <p className="text-sm text-ink-300">
               Geser slider di bawah untuk melihat simulasi pendapatan harian, bulanan, dan bagian bersih Anda.
             </p>
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 my-4 items-center">
             {/* Controls (5 cols) */}
-            <div className="lg:col-span-5 p-6 rounded-2xl bg-slate-900/90 border border-slate-700 space-y-5">
+            <div className="lg:col-span-5 p-6 rounded-[4px] bg-ink-900/90 border border-ink-700 space-y-5">
               <div>
                 <div className="flex justify-between items-center mb-2">
-                  <label className="text-xs font-bold text-slate-300 uppercase">Total Download Portofolio</label>
-                  <span className="text-sm font-extrabold text-blue-400">
+                  <label className="text-xs font-bold text-ink-300 uppercase">Total Download Portofolio</label>
+                  <span className="text-sm font-extrabold text-brass-400">
                     {Number(downloads).toLocaleString("id-ID")} Unduhan
                   </span>
                 </div>
@@ -832,9 +829,9 @@ export default function BusinessPlanPage() {
                   step={1000}
                   value={downloads}
                   onChange={(e) => setDownloads(Number(e.target.value))}
-                  className="w-full h-2 bg-slate-700 rounded-lg appearance-none cursor-pointer accent-blue-500"
+                  className="w-full h-2 bg-ink-700 rounded-[2px] appearance-none cursor-pointer accent-brass-500"
                 />
-                <div className="flex justify-between text-[10px] text-slate-500 mt-1">
+                <div className="flex justify-between text-[10px] text-ink-500 mt-1">
                   <span>1k</span>
                   <span>25k</span>
                   <span>50k</span>
@@ -845,8 +842,8 @@ export default function BusinessPlanPage() {
 
               <div>
                 <div className="flex justify-between items-center mb-2">
-                  <label className="text-xs font-bold text-slate-300 uppercase">Jumlah Aplikasi Aktif</label>
-                  <span className="text-sm font-extrabold text-emerald-400">{apps} Aplikasi</span>
+                  <label className="text-xs font-bold text-ink-300 uppercase">Jumlah Aplikasi Aktif</label>
+                  <span className="text-sm font-extrabold text-ink-300">{apps} Aplikasi</span>
                 </div>
                 <input
                   type="range"
@@ -855,23 +852,23 @@ export default function BusinessPlanPage() {
                   step={1}
                   value={apps}
                   onChange={(e) => setApps(Number(e.target.value))}
-                  className="w-full h-2 bg-slate-700 rounded-lg appearance-none cursor-pointer accent-emerald-500"
+                  className="w-full h-2 bg-ink-700 rounded-[2px] appearance-none cursor-pointer accent-ink-500"
                 />
-                <div className="flex justify-between text-[10px] text-slate-500 mt-1">
+                <div className="flex justify-between text-[10px] text-ink-500 mt-1">
                   <span>1 App (Bulan 1)</span>
                   <span>8 Apps (Bulan 2)</span>
                   <span>24 Apps (Bulan 6)</span>
                 </div>
               </div>
 
-              <div className="p-3 rounded-xl bg-slate-800/80 border border-slate-700 text-xs text-slate-400 space-y-1">
+              <div className="p-3 rounded-[2px] bg-ink-800/80 border border-ink-700 text-xs text-ink-400 space-y-1">
                 <div className="flex justify-between">
                   <span>Model Bagi Hasil:</span>
                   <span className="font-bold text-white">50% P1 : 50% P2</span>
                 </div>
                 <div className="flex justify-between">
                   <span>Jadwal Payout:</span>
-                  <span className="font-bold text-emerald-400">Tiap Tanggal 25</span>
+                  <span className="font-bold text-ink-300">Tiap Tanggal 25</span>
                 </div>
               </div>
             </div>
@@ -879,161 +876,161 @@ export default function BusinessPlanPage() {
             {/* Result Cards (7 cols) */}
             <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
               {/* Total Harian */}
-              <div className="p-5 rounded-2xl bg-slate-900/90 border border-slate-700/80 space-y-1">
-                <span className="text-xs text-slate-400 font-medium">Estimasi Omset Harian Akun</span>
+              <div className="p-5 rounded-[4px] bg-ink-900/90 border border-ink-700/80 space-y-1">
+                <span className="text-xs text-ink-400 font-medium">Estimasi Omset Harian Akun</span>
                 <div className="text-xl sm:text-2xl font-black text-white">
                   Rp {Number(totalDaily).toLocaleString("id-ID")}
                 </div>
-                <p className="text-[11px] text-slate-500">Total akumulasi dari seluruh aplikasi</p>
+                <p className="text-[11px] text-ink-500">Total akumulasi dari seluruh aplikasi</p>
               </div>
 
               {/* Total Bulanan */}
-              <div className="p-5 rounded-2xl bg-slate-900/90 border border-slate-700/80 space-y-1">
-                <span className="text-xs text-slate-400 font-medium">Estimasi Omset Bulanan (30 Hari)</span>
-                <div className="text-xl sm:text-2xl font-black text-blue-400">
+              <div className="p-5 rounded-[4px] bg-ink-900/90 border border-ink-700/80 space-y-1">
+                <span className="text-xs text-ink-400 font-medium">Estimasi Omset Bulanan (30 Hari)</span>
+                <div className="text-xl sm:text-2xl font-black text-brass-400">
                   Rp {Number(totalMonthly).toLocaleString("id-ID")}
                 </div>
-                <p className="text-[11px] text-slate-500">Saldo AdMob sebelum bagi hasil</p>
+                <p className="text-[11px] text-ink-500">Saldo AdMob sebelum bagi hasil</p>
               </div>
 
               {/* Jatah Pihak 1 (Highlight) */}
-              <div className="sm:col-span-2 p-6 rounded-2xl bg-gradient-to-r from-emerald-950/60 via-slate-900 to-emerald-950/40 border-2 border-emerald-500/60 space-y-2 shadow-lg">
+              <div className="sm:col-span-2 p-6 rounded-[4px] bg-ink-950/50 border-2 border-ink-500/60 space-y-2 shadow-lg">
                 <div className="flex items-center justify-between">
-                  <span className="text-xs font-bold text-emerald-400 uppercase tracking-wide flex items-center gap-1.5">
+                  <span className="text-xs font-bold text-ink-300 uppercase tracking-wide flex items-center gap-1.5">
                     <Wallet className="w-4 h-4" /> Bagian Bersih Pihak Pertama (50%)
                   </span>
-                  <span className="text-[11px] bg-emerald-500/20 text-emerald-300 font-bold px-2.5 py-0.5 rounded-full">
+                  <span className="text-[11px] bg-ink-500/20 text-ink-200 font-bold px-2.5 py-0.5 rounded-full">
                     Transfer Tgl 25
                   </span>
                 </div>
-                <div className="text-2xl sm:text-4xl font-black text-emerald-400">
+                <div className="text-2xl sm:text-4xl font-black text-ink-300">
                   Rp {Number(shareP1).toLocaleString("id-ID")} / Bulan
                 </div>
-                <p className="text-xs text-slate-300 leading-relaxed">
+                <p className="text-xs text-ink-300 leading-relaxed">
                   Penghasilan pasif murni tanpa perlu mengurus coding, perbaikan bug, atau upload aplikasi.
                 </p>
               </div>
             </div>
           </div>
 
-          <div className="p-3 rounded-xl bg-slate-900 border border-slate-800 text-xs text-slate-400 flex items-center justify-between">
+          <div className="p-3 rounded-[2px] bg-ink-900 border border-ink-800 text-xs text-ink-400 flex items-center justify-between">
             <span>*Simulasi di atas adalah estimasi moderat berdasarkan historical rate AdMob Indonesia.</span>
-            <span className="text-blue-400 font-semibold">Tersedia kalkulasi dinamis</span>
+            <span className="text-brass-400 font-semibold">Tersedia kalkulasi dinamis</span>
           </div>
         </section>
 
         {/* ==================== SLIDE 8: FAQ ==================== */}
         <section
-          className={`slide-container flex-col justify-between min-h-[580px] lg:min-h-[620px] rounded-3xl p-8 lg:p-12 bg-slate-900/70 backdrop-blur-xl relative overflow-hidden shadow-2xl border border-slate-700/60 transition-opacity duration-300 ${
+          className={`slide-container flex-col justify-between min-h-[580px] lg:min-h-[620px] rounded-[4px] p-8 lg:p-12 bg-ink-900/70 relative overflow-hidden border border-ink-700/60 transition-opacity duration-300 ${
             currentSlide === 8 ? "flex opacity-100" : "hidden opacity-0"
           }`}
         >
           <div className="space-y-2">
-            <span className="text-xs font-bold uppercase tracking-wider text-blue-400">Tanya Jawab Kemitraan</span>
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-white">Pertanyaan yang Sering Diajukan (FAQ)</h2>
-            <p className="text-sm text-slate-300">Jawaban transparan untuk semua pertanyaan calon mitra investor.</p>
+            <span className="text-xs font-bold uppercase tracking-wider text-brass-400">Tanya Jawab Kemitraan</span>
+            <h2 className="text-2xl sm:text-3xl font-medium tracking-tight text-white">Pertanyaan yang Sering Diajukan (FAQ)</h2>
+            <p className="text-sm text-ink-300">Jawaban transparan untuk semua pertanyaan calon mitra investor.</p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 my-4">
-            <div className="p-4 rounded-2xl bg-slate-900/90 border border-slate-700/80 space-y-1.5 hover:border-blue-500/40 transition">
+            <div className="p-4 rounded-[4px] bg-ink-900/90 border border-ink-700/80 space-y-1.5 hover:border-brass-500/40 transition">
               <h3 className="font-bold text-white text-sm flex items-center gap-2">
-                <HelpCircle className="w-4 h-4 text-blue-400 shrink-0" /> Kenapa butuh akun dari Pihak Pertama?
+                <HelpCircle className="w-4 h-4 text-brass-400 shrink-0" /> Kenapa butuh akun dari Pihak Pertama?
               </h3>
-              <p className="text-xs text-slate-400 leading-relaxed">
+              <p className="text-xs text-ink-400 leading-relaxed">
                 Google menerapkan pembatasan jumlah akun per identitas. Kemitraan ini membuka peluang diversifikasi portofolio
                 aplikasi secara resmi, aman, dan saling menguntungkan (sinergi modal akun & keahlian teknis).
               </p>
             </div>
 
-            <div className="p-4 rounded-2xl bg-slate-900/90 border border-slate-700/80 space-y-1.5 hover:border-emerald-500/40 transition">
+            <div className="p-4 rounded-[4px] bg-ink-900/90 border border-ink-700/80 space-y-1.5 hover:border-ink-500/40 transition">
               <h3 className="font-bold text-white text-sm flex items-center gap-2">
-                <HelpCircle className="w-4 h-4 text-emerald-400 shrink-0" /> Bagaimana transparansi penghasilan AdMob?
+                <HelpCircle className="w-4 h-4 text-ink-300 shrink-0" /> Bagaimana transparansi penghasilan AdMob?
               </h3>
-              <p className="text-xs text-slate-400 leading-relaxed">
+              <p className="text-xs text-ink-400 leading-relaxed">
                 Pihak Pertama mendapatkan laporan bulanan resmi setiap tanggal 1. Selain itu, Pihak Pertama memiliki hak untuk melihat
                 langsung dashboard penghasilan AdMob untuk verifikasi saldo kapan pun.
               </p>
             </div>
 
-            <div className="p-4 rounded-2xl bg-slate-900/90 border border-slate-700/80 space-y-1.5 hover:border-amber-500/40 transition">
+            <div className="p-4 rounded-[4px] bg-ink-900/90 border border-ink-700/80 space-y-1.5 hover:border-brass-500/40 transition">
               <h3 className="font-bold text-white text-sm flex items-center gap-2">
-                <HelpCircle className="w-4 h-4 text-amber-400 shrink-0" /> Apakah ada biaya tambahan lain?
+                <HelpCircle className="w-4 h-4 text-brass-400 shrink-0" /> Apakah ada biaya tambahan lain?
               </h3>
-              <p className="text-xs text-slate-400 leading-relaxed">
+              <p className="text-xs text-ink-400 leading-relaxed">
                 <b>TIDAK ADA.</b> Biaya pendaftaran $25 USD langsung ke Google adalah satu-satunya biaya. Bahkan biaya tersebut akan diganti 100%
                 oleh Pihak Kedua saat pencairan pertama.
               </p>
             </div>
 
-            <div className="p-4 rounded-2xl bg-slate-900/90 border border-slate-700/80 space-y-1.5 hover:border-purple-500/40 transition">
+            <div className="p-4 rounded-[4px] bg-ink-900/90 border border-ink-700/80 space-y-1.5 hover:border-brass-500/40 transition">
               <h3 className="font-bold text-white text-sm flex items-center gap-2">
-                <HelpCircle className="w-4 h-4 text-purple-400 shrink-0" /> Bagaimana menjaga kesehatan akun dari suspend?
+                <HelpCircle className="w-4 h-4 text-brass-400 shrink-0" /> Bagaimana menjaga kesehatan akun dari suspend?
               </h3>
-              <p className="text-xs text-slate-400 leading-relaxed">
+              <p className="text-xs text-ink-400 leading-relaxed">
                 Pihak Kedua mengikuti <i>Google Play Developer Policy</i> secara ketat: menggunakan aset bebas royalti/original, source code bersih,
                 dan tidak melanggar hak cipta untuk memastikan akun awet bertahun-tahun.
               </p>
             </div>
           </div>
 
-          <div className="p-3 rounded-xl bg-slate-900 border border-slate-800 text-xs text-slate-400 flex items-center justify-between">
+          <div className="p-3 rounded-[2px] bg-ink-900 border border-ink-800 text-xs text-ink-400 flex items-center justify-between">
             <span>Masih ada pertanyaan lain? Hubungi langsung untuk diskusi dan konsultasi terbuka.</span>
-            <span className="text-blue-400 font-semibold">100% Transparan</span>
+            <span className="text-brass-400 font-semibold">100% Transparan</span>
           </div>
         </section>
 
         {/* ==================== SLIDE 9: CALL TO ACTION ==================== */}
         <section
-          className={`slide-container flex-col justify-between min-h-[580px] lg:min-h-[620px] rounded-3xl p-8 lg:p-12 bg-slate-900/70 backdrop-blur-xl relative overflow-hidden shadow-2xl border border-slate-700/60 text-center transition-opacity duration-300 ${
+          className={`slide-container flex-col justify-between min-h-[580px] lg:min-h-[620px] rounded-[4px] p-8 lg:p-12 bg-ink-900/70 relative overflow-hidden border border-ink-700/60 text-center transition-opacity duration-300 ${
             currentSlide === 9 ? "flex opacity-100" : "hidden opacity-0"
           }`}
         >
           <div className="max-w-2xl mx-auto space-y-3">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs font-bold tracking-wide uppercase">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-ink-500/10 border border-ink-500/30 text-ink-300 text-xs font-bold tracking-wide uppercase">
               <Rocket className="w-4 h-4" /> Langkah Mudah Memulai
             </div>
-            <h2 className="text-3xl sm:text-4xl font-extrabold text-white">Siap Membangun Mesin Passive Income Anda?</h2>
-            <p className="text-sm text-slate-300">
+            <h2 className="text-3xl sm:text-4xl display text-white">Siap Membangun Mesin Passive Income Anda?</h2>
+            <p className="text-sm text-ink-300">
               Hanya perlu 3 langkah mudah untuk mengaktifkan kemitraan bisnis ini hari ini juga.
             </p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4 max-w-4xl mx-auto my-6 text-left">
-            <div className="p-5 rounded-2xl bg-slate-900/90 border border-slate-700/80 space-y-2">
-              <span className="w-8 h-8 rounded-lg bg-blue-500/20 text-blue-400 font-bold flex items-center justify-center text-xs">
+            <div className="p-5 rounded-[4px] bg-ink-900/90 border border-ink-700/80 space-y-2">
+              <span className="w-8 h-8 rounded-[2px] bg-brass-500/20 text-brass-400 font-bold flex items-center justify-center text-xs">
                 01
               </span>
               <h3 className="font-bold text-white text-base">Konfirmasi Minat</h3>
-              <p className="text-xs text-slate-400 leading-relaxed">
+              <p className="text-xs text-ink-400 leading-relaxed">
                 Sepakati terms & kondisi kemitraan Profit Sharing 50:50 serta garansi ganti rugi 200%.
               </p>
             </div>
 
-            <div className="p-5 rounded-2xl bg-slate-900/90 border border-slate-700/80 space-y-2">
-              <span className="w-8 h-8 rounded-lg bg-emerald-500/20 text-emerald-400 font-bold flex items-center justify-center text-xs">
+            <div className="p-5 rounded-[4px] bg-ink-900/90 border border-ink-700/80 space-y-2">
+              <span className="w-8 h-8 rounded-[2px] bg-ink-500/20 text-ink-300 font-bold flex items-center justify-center text-xs">
                 02
               </span>
               <h3 className="font-bold text-white text-base">Daftar Play Console</h3>
-              <p className="text-xs text-slate-400 leading-relaxed">
+              <p className="text-xs text-ink-400 leading-relaxed">
                 Buka akun resmi di <b>play.google.com/console/signup</b> ($25 USD). Biaya akan diganti saat cair pertama.
               </p>
             </div>
 
-            <div className="p-5 rounded-2xl bg-slate-900/90 border border-slate-700/80 space-y-2">
-              <span className="w-8 h-8 rounded-lg bg-amber-500/20 text-amber-400 font-bold flex items-center justify-center text-xs">
+            <div className="p-5 rounded-[4px] bg-ink-900/90 border border-ink-700/80 space-y-2">
+              <span className="w-8 h-8 rounded-[2px] bg-brass-500/20 text-brass-400 font-bold flex items-center justify-center text-xs">
                 03
               </span>
               <h3 className="font-bold text-white text-base">Pihak 2 Mulai Bekerja</h3>
-              <p className="text-xs text-slate-400 leading-relaxed">
+              <p className="text-xs text-ink-400 leading-relaxed">
                 Pihak 2 langsung memproduksi & upload 4 aplikasi batch pertama. Santai & terima laporan tgl 1!
               </p>
             </div>
           </div>
 
           {/* Action Box */}
-          <div className="max-w-xl mx-auto p-4 rounded-2xl bg-slate-900/90 border border-emerald-500/40 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div className="max-w-xl mx-auto p-4 rounded-[4px] bg-ink-900/90 border border-ink-500/40 flex flex-col sm:flex-row items-center justify-between gap-4">
             <div className="text-left">
-              <p className="text-xs text-slate-400">Hubungi sekarang untuk mengamankan slot kemitraan:</p>
+              <p className="text-xs text-ink-400">Hubungi sekarang untuk mengamankan slot kemitraan:</p>
               <p className="text-sm font-bold text-white">Mari Bergabung & Sukses Bersama!</p>
             </div>
             <div className="flex items-center gap-2">
@@ -1041,29 +1038,29 @@ export default function BusinessPlanPage() {
                 href="https://play.google.com/console/signup"
                 target="_blank"
                 rel="noreferrer"
-                className="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold flex items-center gap-1.5 transition"
+                className="px-4 py-2 rounded-[2px] bg-brass-400 hover:bg-brass-300 text-ink-950 text-xs font-bold flex items-center gap-1.5 transition"
               >
                 <ExternalLink className="w-3.5 h-3.5" /> Link Play Console
               </a>
             </div>
           </div>
 
-          <div className="pt-4 border-t border-slate-800 text-xs text-slate-500 flex items-center justify-between">
+          <div className="pt-4 border-t border-ink-800 text-xs text-ink-500 flex items-center justify-between">
             <span>Proposal Kerjasama Kemitraan Akun Google Play Store & AdMob</span>
-            <span className="text-amber-400 font-semibold">Protected by 200% Guarantee</span>
+            <span className="text-brass-400 font-semibold">Protected by 200% Guarantee</span>
           </div>
         </section>
       </main>
 
       {/* BOTTOM SLIDE CONTROLS BAR */}
-      <footer className="no-print border-t border-slate-800/80 bg-slate-900/80 backdrop-blur-md px-4 lg:px-8 py-3 flex items-center justify-between">
-        <div className="flex items-center gap-2 text-xs text-slate-400">
-          <span className="w-2 h-2 rounded-full bg-emerald-500"></span>
+      <footer className="no-print border-t border-ink-800/80 bg-ink-900/80 backdrop-blur-md px-4 lg:px-8 py-3 flex items-center justify-between">
+        <div className="flex items-center gap-2 text-xs text-ink-400">
+          <span className="w-2 h-2 rounded-full bg-ink-500"></span>
           <span className="hidden sm:inline">Navigasi:</span>
-          <kbd className="px-2 py-0.5 bg-slate-800 border border-slate-700 rounded text-slate-300 font-mono text-[10px]">
+          <kbd className="px-2 py-0.5 bg-ink-800 border border-ink-700 rounded text-ink-300 font-mono text-[10px]">
             ◀ Panah Kiri
           </kbd>
-          <kbd className="px-2 py-0.5 bg-slate-800 border border-slate-700 rounded text-slate-300 font-mono text-[10px]">
+          <kbd className="px-2 py-0.5 bg-ink-800 border border-ink-700 rounded text-ink-300 font-mono text-[10px]">
             Panah Kanan / Spasi ▶
           </kbd>
         </div>
@@ -1076,8 +1073,8 @@ export default function BusinessPlanPage() {
               onClick={() => goToSlide(slideNum)}
               className={`w-2.5 h-2.5 rounded-full transition-all ${
                 slideNum === currentSlide
-                  ? "bg-blue-500 w-6"
-                  : "bg-slate-700 hover:bg-slate-500"
+                  ? "bg-brass-400 w-6"
+                  : "bg-ink-700 hover:bg-ink-500"
               }`}
               title={`Ke Slide ${slideNum}`}
             />
@@ -1088,14 +1085,14 @@ export default function BusinessPlanPage() {
           <button
             onClick={prevSlide}
             disabled={currentSlide === 1}
-            className="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 disabled:opacity-40 disabled:cursor-not-allowed text-slate-300 text-xs font-semibold border border-slate-700 transition flex items-center gap-1"
+            className="px-3 py-1.5 rounded-[2px] bg-ink-800 hover:bg-ink-700 disabled:opacity-40 disabled:cursor-not-allowed text-ink-300 text-xs font-semibold border border-ink-700 transition flex items-center gap-1"
           >
             <ChevronLeft className="w-3.5 h-3.5" /> Back
           </button>
           <button
             onClick={nextSlide}
             disabled={currentSlide === totalSlides}
-            className="px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-500 disabled:opacity-40 disabled:cursor-not-allowed text-white text-xs font-semibold transition flex items-center gap-1 shadow-md shadow-blue-600/30"
+            className="px-3 py-1.5 rounded-[2px] bg-brass-400 hover:bg-brass-300 disabled:opacity-40 disabled:cursor-not-allowed text-ink-950 text-xs font-semibold transition flex items-center gap-1 shadow-md"
           >
             Next <ChevronRight className="w-3.5 h-3.5" />
           </button>
@@ -1105,21 +1102,21 @@ export default function BusinessPlanPage() {
       {/* OVERVIEW / DRAWER MODAL */}
       {isOverviewOpen && (
         <div
-          className="no-print fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-50 flex items-center justify-center p-4"
+          className="no-print fixed inset-0 bg-ink-950/80 backdrop-blur-sm z-50 flex items-center justify-center p-4"
           onClick={() => setIsOverviewOpen(false)}
         >
           <div
-            className="bg-slate-900 border border-slate-700 rounded-3xl max-w-3xl w-full p-6 space-y-4 max-h-[85vh] overflow-y-auto"
+            className="bg-ink-900 border border-ink-700 rounded-[4px] max-w-3xl w-full p-6 space-y-4 max-h-[85vh] overflow-y-auto"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="flex items-center justify-between border-b border-slate-800 pb-3">
+            <div className="flex items-center justify-between border-b border-ink-800 pb-3">
               <h3 className="font-bold text-white text-lg flex items-center gap-2">
-                <LayoutGrid className="w-5 h-5 text-blue-400" />
+                <LayoutGrid className="w-5 h-5 text-brass-400" />
                 Daftar Slide Presentasi
               </h3>
               <button
                 onClick={() => setIsOverviewOpen(false)}
-                className="p-1.5 rounded-lg hover:bg-slate-800 text-slate-400 hover:text-white"
+                className="p-1.5 rounded-[2px] hover:bg-ink-800 text-ink-400 hover:text-white"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -1135,13 +1132,13 @@ export default function BusinessPlanPage() {
                       goToSlide(slideNum);
                       setIsOverviewOpen(false);
                     }}
-                    className={`p-3 rounded-xl border cursor-pointer transition ${
+                    className={`p-3 rounded-[2px] border cursor-pointer transition ${
                       isActive
-                        ? "bg-blue-600/20 border-blue-500 text-blue-300 font-bold"
-                        : "bg-slate-800/80 border-slate-700 text-slate-300 hover:bg-slate-700"
+                        ? "bg-brass-600/20 border-brass-500 text-brass-300 font-bold"
+                        : "bg-ink-800/80 border-ink-700 text-ink-300 hover:bg-ink-700"
                     }`}
                   >
-                    <div className="text-[10px] text-slate-400">Slide {slideNum}</div>
+                    <div className="text-[10px] text-ink-400">Slide {slideNum}</div>
                     <div>{title}</div>
                   </div>
                 );
@@ -1165,12 +1162,12 @@ export default function BusinessPlanPage() {
               <h4 className="font-bold text-sm">{modalImage.title}</h4>
               <button
                 onClick={() => setModalImage(null)}
-                className="p-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-white"
+                className="p-1 rounded-[2px] bg-ink-800 hover:bg-ink-700 text-white"
               >
                 <X className="w-5 h-5" />
               </button>
             </div>
-            <div className="relative w-full h-[70vh] rounded-xl overflow-hidden border border-slate-700 shadow-2xl">
+            <div className="relative w-full h-[70vh] rounded-[2px] overflow-hidden border border-ink-700 shadow-2xl">
               <Image
                 src={modalImage.src}
                 alt={modalImage.title}

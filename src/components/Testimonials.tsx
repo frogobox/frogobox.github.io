@@ -1,6 +1,9 @@
 "use client";
 
-import AnimateOnScroll from "./AnimateOnScroll";
+import { useState } from "react";
+import Icon from "./Icon";
+import SectionHeader from "./SectionHeader";
+import { useLanguage } from "@/lib/LanguageContext";
 
 interface TestimonialsProps {
   data: {
@@ -16,51 +19,66 @@ interface TestimonialsProps {
 }
 
 export default function Testimonials({ data }: TestimonialsProps) {
+  const [index, setIndex] = useState(0);
+  const { language } = useLanguage();
+  const total = data.items.length;
+  const step = (by: number) => setIndex((i) => (i + by + total) % total);
+
+  const arrow =
+    "flex h-12 w-12 cursor-pointer items-center justify-center rounded-[2px] border border-[var(--border-strong)] transition-colors hover:border-[var(--accent-text)] hover:text-[var(--accent-text)]";
+
   return (
     <section
       id="testimonials"
       aria-label={data.sectionTitle}
-      className="section-padding bg-[var(--bg-primary)]"
+      className="section-padding bg-[var(--bg-secondary)]"
     >
-      <div className="max-w-7xl mx-auto">
-        {/* Section Header */}
-        <AnimateOnScroll className="text-center mb-14">
-          <h2 className="text-2xl sm:text-4xl font-extrabold tracking-tight mb-3 text-[var(--text-primary)]">
-            {data.sectionTitle}
-          </h2>
-          <p className="text-base sm:text-lg max-w-2xl mx-auto text-[var(--text-secondary)]">
-            {data.sectionSubtitle}
-          </p>
-        </AnimateOnScroll>
+      <div className="shell">
+        <SectionHeader title={data.sectionTitle} subtitle={data.sectionSubtitle} />
 
-        {/* Testimonials Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        {/* Every quote shares one grid cell, so the section keeps its height while paging. */}
+        <div className="mt-14 grid lg:mt-20" aria-live="polite">
           {data.items.map((item, i) => (
-            <AnimateOnScroll key={i} animation="animate-fade-in-up">
-              <div className="card h-full flex flex-col justify-between">
-                {/* Message */}
-                <p className="text-sm sm:text-base leading-relaxed mb-6 text-[var(--text-primary)]">
-                  &ldquo;{item.message}&rdquo;
-                </p>
-
-                {/* Author Info */}
-                <div className="flex items-center gap-3.5 pt-4 border-t border-[var(--border-color)]">
-                  <div className="w-10 h-10 rounded-full bg-[var(--bg-secondary)] border border-[var(--border-color)] flex items-center justify-center text-xs font-bold text-emerald-600 dark:text-emerald-400">
-                    {item.avatar}
-                  </div>
-                  <div>
-                    <div className="text-sm font-bold text-[var(--text-primary)]">
-                      {item.name}
-                    </div>
-                    <div className="text-xs text-[var(--text-secondary)]">
-                      {item.role}
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </AnimateOnScroll>
+            <figure
+              key={i}
+              className={`col-start-1 row-start-1 transition-opacity duration-500 ${
+                i === index ? "opacity-100" : "invisible opacity-0"
+              }`}
+            >
+              <blockquote className="max-w-[46rem] text-xl font-light leading-[1.5] text-pretty sm:text-[1.75rem] sm:leading-[1.45]">
+                &ldquo;{item.message}&rdquo;
+              </blockquote>
+              <figcaption className="mt-8">
+                <span className="block font-semibold">{item.name}</span>
+                <span className="text-[var(--text-secondary)]">{item.role}</span>
+              </figcaption>
+            </figure>
           ))}
         </div>
+
+        {total > 1 && (
+          <div className="mt-10 flex items-center gap-3">
+            <button
+              type="button"
+              onClick={() => step(-1)}
+              className={arrow}
+              aria-label={language === "en" ? "Previous testimonial" : "Testimoni sebelumnya"}
+            >
+              <Icon name="arrowRight" className="h-5 w-5 rotate-180" />
+            </button>
+            <button
+              type="button"
+              onClick={() => step(1)}
+              className={arrow}
+              aria-label={language === "en" ? "Next testimonial" : "Testimoni berikutnya"}
+            >
+              <Icon name="arrowRight" className="h-5 w-5" />
+            </button>
+            <span className="ml-3 tabular-nums text-[var(--text-secondary)]">
+              {index + 1} / {total}
+            </span>
+          </div>
+        )}
       </div>
     </section>
   );
