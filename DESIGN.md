@@ -33,7 +33,9 @@ Token ada di `src/app/globals.css`. Jangan memakai kelas warna bawaan Tailwind (
 
 ## 3. Emblem
 
-Logo katak dipakai sebagai mask CSS (`.emblem`), sehingga bisa memakai warna apa pun. Versi besar (`.emblem-relief`) hanya muncul di hero dan CTA; cahayanya mengikuti kursor di hero.
+Logo katak dipakai sebagai mask CSS (`.emblem`), sehingga bisa memakai warna apa pun. Versi besar (`.emblem-relief`) hanya dipakai di atas latar polos, yaitu CTA, dan tidak di atas video.
+
+Hero selalu memakai video YouTube sebagai latar penuh, dengan lapisan hijau tua agar teks terbaca.
 
 ## 4. Bentuk dan tata letak
 
@@ -46,4 +48,4 @@ Logo katak dipakai sebagai mask CSS (`.emblem`), sehingga bisa memakai warna apa
 
 - Judul hero muncul sekali saat halaman dibuka; bagian lain muncul sekali saat digulir.
 - Hover hanya mengubah warna atau garis.
-- `prefers-reduced-motion` dihormati, termasuk tidak memuat film hero.
+- Animasi antarmuka menghormati `prefers-reduced-motion`.

@@ -1,8 +1,7 @@
 "use client";
 
-import { useEffect, useState, useRef, useSyncExternalStore, type PointerEvent } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
-import Emblem from "./Emblem";
 import { useLanguage } from "@/lib/LanguageContext";
 
 interface HeroProps {
@@ -20,39 +19,19 @@ const emptySubscribe = () => () => {};
 
 export default function Hero({ data }: HeroProps) {
   const { t } = useLanguage();
-  const [playing, setPlaying] = useState(false);
-  const emblemRef = useRef<HTMLDivElement>(null);
+  const [videoLoaded, setVideoLoaded] = useState(false);
 
-  // The film is decorative, so it is only mounted in the browser and never for reduced motion.
   const origin = useSyncExternalStore(
     emptySubscribe,
-    () =>
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "" : window.location.origin,
+    () => window.location.origin,
     () => ""
   );
 
-  // Reveal the film only once the player reports playback (state 1). If YouTube is blocked or
-  // the video is unavailable, the emblem plate stays instead of an error frame.
+  // Reveal the video even if the iframe's load event is deferred.
   useEffect(() => {
-    const onMessage = (e: MessageEvent) => {
-      if (e.origin !== "https://www.youtube.com" || typeof e.data !== "string") return;
-      try {
-        if (JSON.parse(e.data)?.info?.playerState === 1) setPlaying(true);
-      } catch {
-        // Not a player message
-      }
-    };
-    window.addEventListener("message", onMessage);
-    return () => window.removeEventListener("message", onMessage);
+    const timer = setTimeout(() => setVideoLoaded(true), 1500);
+    return () => clearTimeout(timer);
   }, []);
-
-  const moveLight = (e: PointerEvent<HTMLElement>) => {
-    const el = emblemRef.current;
-    if (!el || e.pointerType !== "mouse") return;
-    const box = el.getBoundingClientRect();
-    el.style.setProperty("--lx", `${((e.clientX - box.left) / box.width) * 100}%`);
-    el.style.setProperty("--ly", `${((e.clientY - box.top) / box.height) * 100}%`);
-  };
 
   const videoId = data?.videoId || "68qCWu81CCA";
 
@@ -60,16 +39,26 @@ export default function Hero({ data }: HeroProps) {
     <section
       id="hero"
       aria-label={t.site.name}
-      onPointerMove={moveLight}
-      className="lacquer relative overflow-hidden"
+      className="lacquer relative flex min-h-[92svh] items-center overflow-hidden"
     >
-      <div
-        ref={emblemRef}
-        aria-hidden="true"
-        className="emblem emblem-relief pointer-events-none absolute -right-28 top-20 w-80 opacity-50 sm:w-[28rem] lg:right-[max(-4rem,calc(50vw-46rem))] lg:top-28 lg:w-[26rem] lg:opacity-100 xl:w-[34rem]"
-      />
+      <div className="pointer-events-none absolute inset-0" aria-hidden="true">
+        {origin && (
+          <iframe
+            className={`absolute left-1/2 top-1/2 h-[84.375vw] min-h-[120vh] w-[150vw] min-w-[213.33vh] -translate-x-1/2 -translate-y-1/2 border-0 transition-opacity duration-1000 ${
+              videoLoaded ? "opacity-100" : "opacity-0"
+            }`}
+            src={`https://www.youtube.com/embed/${videoId}?autoplay=1&mute=1&loop=1&playlist=${videoId}&controls=0&showinfo=0&modestbranding=1&rel=0&playsinline=1&enablejsapi=1&disablekb=1&fs=0&iv_load_policy=3&origin=${encodeURIComponent(origin)}`}
+            title={t.site.name}
+            tabIndex={-1}
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            onLoad={() => setVideoLoaded(true)}
+          />
+        )}
+        <div className="absolute inset-0 bg-ink-950/80 lg:bg-transparent lg:bg-linear-to-r lg:from-ink-950/90 lg:via-ink-950/75 lg:via-50% lg:to-ink-950/35" />
+        <div className="absolute inset-x-0 top-0 h-40 bg-linear-to-b from-ink-950/80 to-transparent" />
+      </div>
 
-      <div className="shell relative pt-36 pb-16 sm:pt-44 lg:pt-48 lg:pb-24">
+      <div className="shell relative pt-32 pb-20 lg:pt-36 lg:pb-28">
         <h1 className="display display-xl animate-fade-in-up max-w-[9.6em]">
           {data.title} <span className="text-[var(--accent-text)]">{data.highlight}</span>
         </h1>
@@ -88,29 +77,6 @@ export default function Hero({ data }: HeroProps) {
           <Link href="/business-plan" className="link px-1 py-3 text-center sm:ml-3">
             {t.ui.partnershipProposal}
           </Link>
-        </div>
-      </div>
-
-      <div className="shell relative pb-20 lg:pb-28" aria-hidden="true">
-        <div className="relative aspect-video overflow-hidden bg-ink-950 sm:aspect-[21/9]">
-          <Emblem className="absolute left-1/2 top-1/2 w-20 -translate-x-1/2 -translate-y-1/2 text-ink-700" />
-          {origin && (
-            <iframe
-              className={`pointer-events-none absolute left-1/2 top-1/2 aspect-video w-[108%] -translate-x-1/2 -translate-y-1/2 transition-opacity duration-1000 ${
-                playing ? "opacity-100" : "opacity-0"
-              }`}
-              src={`https://www.youtube.com/embed/${videoId}?autoplay=1&mute=1&loop=1&playlist=${videoId}&controls=0&modestbranding=1&rel=0&playsinline=1&disablekb=1&fs=0&iv_load_policy=3&enablejsapi=1&origin=${encodeURIComponent(origin)}`}
-              title={t.site.name}
-              tabIndex={-1}
-              allow="autoplay; encrypted-media; picture-in-picture"
-              onLoad={(e) =>
-                e.currentTarget.contentWindow?.postMessage(
-                  JSON.stringify({ event: "listening", id: 1, channel: "widget" }),
-                  "https://www.youtube.com"
-                )
-              }
-            />
-          )}
         </div>
       </div>
     </section>

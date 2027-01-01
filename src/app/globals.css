@@ -160,10 +160,10 @@ section[id] {
   mask: url("/images/logo-white.png") center / contain no-repeat;
 }
 
-/* Tonal relief lit from --lx/--ly, which follow the pointer in the hero. */
+/* Tonal relief with a brass light, for plain lacquer surfaces. */
 .emblem-relief {
   background:
-    radial-gradient(circle at var(--lx, 32%) var(--ly, 18%), rgba(223, 203, 155, 0.6), rgba(205, 178, 119, 0.16) 34%, transparent 62%),
+    radial-gradient(circle at 32% 18%, rgba(223, 203, 155, 0.6), rgba(205, 178, 119, 0.16) 34%, transparent 62%),
     linear-gradient(160deg, #24493f, #10322a 70%);
 }
 
