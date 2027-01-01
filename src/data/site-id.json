@@ -215,16 +215,6 @@
         "result": ""
       },
       {
-        "image": "/images/portfolio-rs-ambulatory-care.webp",
-        "title": "RS Ambulatory Care",
-        "category": "Website",
-        "link": "https://ambulatory-fawn.vercel.app/",
-        "description": "Situs layanan rawat jalan dokter hewan, dari klinik sampai kunjungan ke rumah, lengkap dengan pemilihan dokter dan jadwal.",
-        "problem": "",
-        "solution": "",
-        "result": ""
-      },
-      {
         "image": "/images/portfolio-magic-clipper-ai.webp",
         "title": "Magic Clipper AI",
         "category": "Website",
@@ -290,16 +280,6 @@
         "category": "Mobile Apps",
         "link": "https://play.google.com/store/search?q=koinworks&c=apps&hl=id",
         "description": "Aplikasi finansial KoinWorks. Muhammad Faisal Amir ikut mengembangkan modul pinjaman P2P, onboarding KYC, dan finansial.",
-        "problem": "",
-        "solution": "",
-        "result": ""
-      },
-      {
-        "image": "",
-        "title": "SJI (School of Journalism Indonesia)",
-        "category": "Mobile Apps",
-        "link": "https://play.google.com/store/apps/details?id=com.qomunal.sji",
-        "description": "Aplikasi Android native untuk belajar jurnalisme digital, dibangun dengan arsitektur Kotlin modular.",
         "problem": "",
         "solution": "",
         "result": ""

@@ -215,16 +215,6 @@
         "result": ""
       },
       {
-        "image": "/images/portfolio-rs-ambulatory-care.webp",
-        "title": "RS Ambulatory Care",
-        "category": "Website",
-        "link": "https://ambulatory-fawn.vercel.app/",
-        "description": "A website for outpatient veterinary care, in the clinic or at home, with doctor and schedule selection.",
-        "problem": "",
-        "solution": "",
-        "result": ""
-      },
-      {
         "image": "/images/portfolio-magic-clipper-ai.webp",
         "title": "Magic Clipper AI",
         "category": "Website",
@@ -290,16 +280,6 @@
         "category": "Mobile Apps",
         "link": "https://play.google.com/store/search?q=koinworks&c=apps&hl=id",
         "description": "The KoinWorks financial app. Muhammad Faisal Amir contributed to its P2P lending, KYC onboarding, and financial modules.",
-        "problem": "",
-        "solution": "",
-        "result": ""
-      },
-      {
-        "image": "",
-        "title": "SJI (School of Journalism Indonesia)",
-        "category": "Mobile Apps",
-        "link": "https://play.google.com/store/apps/details?id=com.qomunal.sji",
-        "description": "A native Android app for learning digital journalism, built on a modular Kotlin architecture.",
         "problem": "",
         "solution": "",
         "result": ""
