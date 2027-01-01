@@ -34,7 +34,7 @@ export default function PrivacyPolicyPage() {
               Kebijakan Privasi
             </h1>
             <p className="text-sm text-[var(--text-secondary)]">
-              Terakhir diperbarui: 20 September 2026. Berlaku untuk seluruh aplikasi dan layanan web Frogobox.
+              Terakhir diperbarui: 1 Januari 2027. Berlaku untuk seluruh aplikasi dan layanan web Frogobox.
             </p>
           </header>
 
@@ -72,6 +72,18 @@ export default function PrivacyPolicyPage() {
                 </a>
               </li>
             </ul>
+            <p className="text-[var(--text-secondary)] leading-relaxed">
+              Jika Anda mengisi formulir kontak atau buletin di situs ini, nama, alamat email, dan pesan yang Anda tulis dikirim ke email kami melalui layanan pengirim email{" "}
+              <a
+                href="https://resend.com/legal/privacy-policy"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-[var(--accent-text)] underline underline-offset-2"
+              >
+                Resend
+              </a>
+              . Data tersebut kami gunakan untuk membalas pesan atau mengirim buletin yang Anda minta.
+            </p>
           </section>
 
           <section className="space-y-4">

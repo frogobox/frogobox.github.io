@@ -2,9 +2,11 @@
 
 import { useState } from "react";
 import AnimateOnScroll from "./AnimateOnScroll";
+import Honeypot from "./Honeypot";
 import Illustration from "./Illustration";
 import SectionHeader from "./SectionHeader";
 import { useLanguage } from "@/lib/LanguageContext";
+import { useContactRequest } from "@/lib/useContactRequest";
 
 interface ContactFormProps {
   data: {
@@ -19,16 +21,17 @@ interface ContactFormProps {
 
 export default function ContactForm({ data }: ContactFormProps) {
   const [formData, setFormData] = useState({ name: "", email: "", message: "" });
-  const [submitted, setSubmitted] = useState(false);
+  const { status, send } = useContactRequest();
   const { language, t } = useLanguage();
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    // Client-side submission feedback handler
-    setSubmitted(true);
-    setTimeout(() => setSubmitted(false), 5000);
-    setFormData({ name: "", email: "", message: "" });
+    const website = String(new FormData(e.currentTarget).get("website") ?? "");
+    const sent = await send({ ...formData, website });
+    if (sent) setFormData({ name: "", email: "", message: "" });
   };
+
+  const mailto = `mailto:${data.email}?subject=${encodeURIComponent(formData.name)}&body=${encodeURIComponent(`${formData.message}\n\n${formData.name}\n${formData.email}`)}`;
 
   const contactInfo = [
     {
@@ -83,7 +86,7 @@ export default function ContactForm({ data }: ContactFormProps) {
         </div>
 
         <AnimateOnScroll>
-          <form onSubmit={handleSubmit} className="space-y-9">
+          <form onSubmit={handleSubmit} className="relative space-y-9">
             <div>
               <label htmlFor="contact-name" className="block font-semibold">
                 {t.ui.fullName}
@@ -93,6 +96,7 @@ export default function ContactForm({ data }: ContactFormProps) {
                 autoComplete="name"
                 id="contact-name"
                 name="name"
+                maxLength={100}
                 required
                 value={formData.name}
                 onChange={(e) => setFormData({ ...formData, name: e.target.value })}
@@ -110,6 +114,7 @@ export default function ContactForm({ data }: ContactFormProps) {
                 autoComplete="email"
                 id="contact-email"
                 name="email"
+                maxLength={254}
                 required
                 value={formData.email}
                 onChange={(e) => setFormData({ ...formData, email: e.target.value })}
@@ -126,6 +131,7 @@ export default function ContactForm({ data }: ContactFormProps) {
                 rows={4}
                 id="contact-message"
                 name="message"
+                maxLength={5000}
                 required
                 value={formData.message}
                 onChange={(e) => setFormData({ ...formData, message: e.target.value })}
@@ -134,13 +140,27 @@ export default function ContactForm({ data }: ContactFormProps) {
               />
             </div>
 
-            <button type="submit" className="btn-primary w-full sm:w-auto">
-              {data.formButton}
+            <Honeypot />
+
+            <button
+              type="submit"
+              disabled={status === "sending"}
+              className="btn-primary w-full sm:w-auto"
+            >
+              {status === "sending" ? t.ui.messageSending : data.formButton}
             </button>
 
-            {submitted && (
+            {status === "sent" && (
               <p role="status" className="border-l border-[var(--accent-text)] pl-4">
-                Terima kasih! Pesan Anda telah kami terima. Tim Frogobox akan menghubungi Anda kembali dalam 24 jam.
+                {t.ui.messageSuccess}
+              </p>
+            )}
+            {status === "failed" && (
+              <p role="alert" className="border-l border-[var(--accent-text)] pl-4">
+                {t.ui.messageFailed}{" "}
+                <a href={mailto} className="link [overflow-wrap:anywhere]">
+                  {data.email}
+                </a>
               </p>
             )}
           </form>

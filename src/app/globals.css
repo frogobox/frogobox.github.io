@@ -303,6 +303,12 @@ section[id] {
   transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
 }
 
+.btn-primary:disabled,
+.btn-secondary:disabled {
+  cursor: wait;
+  opacity: 0.7;
+}
+
 .btn-primary {
   background: var(--btn-bg);
   color: var(--btn-text);

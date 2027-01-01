@@ -29,5 +29,12 @@ npm run dev
 npm run build
 ```
 
+## Contact form email
+The contact form and newsletter send email to `frogoboxmedia@gmail.com` through [Resend](https://resend.com). They need one server environment variable:
+
+- `RESEND_API_KEY`: an API key from a Resend account registered with `frogoboxmedia@gmail.com`. Resend's shared sender only delivers to the account's own address.
+
+Set it in Vercel under Environment Variables and redeploy. For local testing put it in `.env.local`. Without it, visitors see an error with a direct email link.
+
 ## License
 Licensed under the Apache License 2.0. See [LICENSE](LICENSE) for details.
