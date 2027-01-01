@@ -3,8 +3,10 @@
 import { useState } from "react";
 import Link from "next/link";
 import Emblem from "./Emblem";
+import Honeypot from "./Honeypot";
 import Icon from "./Icon";
 import { useLanguage } from "@/lib/LanguageContext";
+import { useContactRequest } from "@/lib/useContactRequest";
 
 interface FooterProps {
   data: {
@@ -17,17 +19,14 @@ interface FooterProps {
 }
 
 export default function Footer({ data, siteName }: FooterProps) {
-  const { language, t } = useLanguage();
-  const [subscribed, setSubscribed] = useState(false);
+  const { t } = useLanguage();
+  const { status, send } = useContactRequest();
   const [email, setEmail] = useState("");
 
-  const handleSubscribe = (e: React.FormEvent) => {
+  const handleSubscribe = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    if (email) {
-      setSubscribed(true);
-      setTimeout(() => setSubscribed(false), 4000);
-      setEmail("");
-    }
+    const website = String(new FormData(e.currentTarget).get("website") ?? "");
+    if (await send({ type: "newsletter", email, website })) setEmail("");
   };
 
   return (
@@ -83,7 +82,8 @@ export default function Footer({ data, siteName }: FooterProps) {
           <div>
             <h3 className="font-semibold">{t.ui.stayUpdated}</h3>
             <p className="mt-4 text-[var(--text-secondary)] text-pretty">{t.ui.newsletterSubtitle}</p>
-            <form onSubmit={handleSubscribe} className="mt-4 flex items-end gap-4">
+            <form onSubmit={handleSubscribe} className="relative mt-4 flex items-end gap-4">
+              <Honeypot />
               <input
                 type="email"
                 required
@@ -94,13 +94,13 @@ export default function Footer({ data, siteName }: FooterProps) {
                 aria-label={t.ui.emailAddress}
                 className="field min-w-0 flex-1"
               />
-              <button type="submit" className="btn-secondary">
-                {language === "en" ? "Subscribe" : "Kirim"}
+              <button type="submit" disabled={status === "sending"} className="btn-secondary">
+                {status === "sending" ? t.ui.messageSending : t.ui.newsletterButton}
               </button>
             </form>
-            {subscribed && (
-              <p role="status" className="mt-3 text-[var(--accent-text)]">
-                Terima kasih sudah berlangganan buletin kami!
+            {(status === "sent" || status === "failed") && (
+              <p role={status === "sent" ? "status" : "alert"} className="mt-3 text-[var(--accent-text)]">
+                {status === "sent" ? t.ui.newsletterSuccess : t.ui.newsletterFailed}
               </p>
             )}
           </div>
