@@ -167,6 +167,55 @@ section[id] {
     linear-gradient(160deg, #24493f, #10322a 70%);
 }
 
+/* ===== ILLUSTRATIONS ===== */
+.illustration {
+  --il-line: #45665b;
+  --il-top: #fbfdfc;
+  --il-front: #eef4f1;
+  --il-left: #d3ded9;
+  --il-right: #b7c9c2;
+  --il-inset: #dfe8e4;
+  --il-accent: #cdb277;
+  overflow: visible;
+  stroke: var(--il-line);
+  stroke-width: 1.1;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  fill: none;
+}
+
+.dark .illustration {
+  --il-line: #92aaa1;
+  --il-top: #24493f;
+  --il-front: #15382f;
+  --il-left: #113027;
+  --il-right: #0a241e;
+  --il-inset: #0b2a23;
+}
+
+.tone-top { fill: var(--il-top); }
+.tone-front { fill: var(--il-front); }
+.tone-left { fill: var(--il-left); }
+.tone-right { fill: var(--il-right); }
+.tone-inset { fill: var(--il-inset); stroke-width: 0.8; }
+.tone-accent-fill { fill: var(--il-accent); }
+.tone-line-fill { fill: var(--il-line); }
+.tone-line { stroke-width: 1.8; }
+.tone-accent { stroke: var(--accent-text); stroke-width: 2.4; }
+.tone-fine { stroke-width: 0.6; }
+.tone-dash { stroke-width: 0.9; stroke-dasharray: 3 4; }
+
+/* Parts settle into place once, back to front, when the drawing scrolls into view */
+.animate-fade-in .illustration-part {
+  animation: illustrationSettle 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: calc(var(--i) * 90ms);
+}
+
+@keyframes illustrationSettle {
+  from { transform: translateY(-18px); opacity: 0; }
+  to { transform: none; opacity: 1; }
+}
+
 /* ===== PURPOSEFUL MOTION (DIAL: MOTION 1) ===== */
 @keyframes fadeInUp {
   from {
@@ -204,6 +253,7 @@ section[id] {
 @media (prefers-reduced-motion: reduce) {
   *, ::before, ::after {
     animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
