@@ -9,6 +9,24 @@ const INBOX = siteId.contact.email;
 const LIMITS = { name: 100, email: 254, message: 5000 };
 const EMAIL = /^[^\s@<>,;:"]+@[^\s@<>,;:"]+\.[^\s@<>,;:"]+$/;
 
+// Best effort: each server instance counts on its own, so this stops a simple script but not a
+// distributed one. A hard limit needs a Vercel Firewall rule or shared storage.
+const WINDOW_MS = 10 * 60 * 1000;
+const MAX_PER_WINDOW = 5;
+const recent = new Map<string, number[]>();
+
+function isRateLimited(request: Request) {
+  const ip = request.headers.get("x-forwarded-for")?.split(",")[0].trim() || "unknown";
+  const since = Date.now() - WINDOW_MS;
+  for (const [key, times] of recent) {
+    if (times[times.length - 1] < since) recent.delete(key);
+  }
+  const times = (recent.get(ip) ?? []).filter((time) => time >= since);
+  if (times.length >= MAX_PER_WINDOW) return true;
+  recent.set(ip, [...times, Date.now()]);
+  return false;
+}
+
 const read = (value: unknown) => (typeof value === "string" ? value.trim() : "");
 
 export async function POST(request: Request) {
@@ -40,6 +58,10 @@ export async function POST(request: Request) {
   if (!apiKey) {
     console.error("RESEND_API_KEY is not set, so the contact form cannot send email");
     return NextResponse.json({ error: "Email is not configured" }, { status: 503 });
+  }
+
+  if (isRateLimited(request)) {
+    return NextResponse.json({ error: "Too many requests" }, { status: 429 });
   }
 
   try {

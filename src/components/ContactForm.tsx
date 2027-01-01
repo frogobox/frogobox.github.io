@@ -31,7 +31,7 @@ export default function ContactForm({ data }: ContactFormProps) {
     if (sent) setFormData({ name: "", email: "", message: "" });
   };
 
-  const mailto = `mailto:${data.email}?subject=${encodeURIComponent(formData.name)}&body=${encodeURIComponent(formData.message)}`;
+  const mailto = `mailto:${data.email}?subject=${encodeURIComponent(formData.name)}&body=${encodeURIComponent(`${formData.message}\n\n${formData.name}\n${formData.email}`)}`;
 
   const contactInfo = [
     {
