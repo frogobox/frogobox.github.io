@@ -195,6 +195,56 @@
         "result": "Encouraged mindful planning and habit tracking among active users."
       },
       {
+        "image": "/images/portfolio-kulapos.webp",
+        "title": "KulaPOS",
+        "category": "Website",
+        "link": "https://kasir-web-seven.vercel.app/",
+        "description": "A fast, responsive web point-of-sale app for coffee shops and food businesses.",
+        "problem": "",
+        "solution": "",
+        "result": ""
+      },
+      {
+        "image": "/images/portfolio-life-calculator-financial.webp",
+        "title": "Life Calculator Financial",
+        "category": "Website",
+        "link": "https://financial-math-amir.vercel.app/",
+        "description": "Financial and business calculators for Indonesian regulations: break-even, BPHTB property tax, mortgages, compound interest, and depreciation.",
+        "problem": "",
+        "solution": "",
+        "result": ""
+      },
+      {
+        "image": "/images/portfolio-rs-ambulatory-care.webp",
+        "title": "RS Ambulatory Care",
+        "category": "Website",
+        "link": "https://ambulatory-fawn.vercel.app/",
+        "description": "A website for outpatient veterinary care, in the clinic or at home, with doctor and schedule selection.",
+        "problem": "",
+        "solution": "",
+        "result": ""
+      },
+      {
+        "image": "/images/portfolio-magic-clipper-ai.webp",
+        "title": "Magic Clipper AI",
+        "category": "Website",
+        "link": "https://clipper-magic.vercel.app/",
+        "description": "A web tool that cuts videos into clips and processes them automatically with AI.",
+        "problem": "",
+        "solution": "",
+        "result": ""
+      },
+      {
+        "image": "/images/portfolio-docuflip.webp",
+        "title": "DocuFlip",
+        "category": "Website",
+        "link": "https://docuflip.vercel.app/",
+        "description": "An in-browser PDF reader with page turns that feel like a physical book.",
+        "problem": "",
+        "solution": "",
+        "result": ""
+      },
+      {
         "image": "/images/app-icon-kpop.png",
         "title": "K-Pop Demon Hunter Piano Tiles",
         "category": "Mobile Apps",
@@ -233,6 +283,26 @@
         "problem": "Fans of dance music wanted a dedicated rhythm game for retro pop tracks.",
         "solution": "Created stylized dark-neon interfaces themed around classic dance movements.",
         "result": "Highly rated by nostalgic players globally."
+      },
+      {
+        "image": "",
+        "title": "KoinWorks",
+        "category": "Mobile Apps",
+        "link": "https://play.google.com/store/search?q=koinworks&c=apps&hl=id",
+        "description": "The KoinWorks financial app. Muhammad Faisal Amir contributed to its P2P lending, KYC onboarding, and financial modules.",
+        "problem": "",
+        "solution": "",
+        "result": ""
+      },
+      {
+        "image": "",
+        "title": "SJI (School of Journalism Indonesia)",
+        "category": "Mobile Apps",
+        "link": "https://play.google.com/store/apps/details?id=com.qomunal.sji",
+        "description": "A native Android app for learning digital journalism, built on a modular Kotlin architecture.",
+        "problem": "",
+        "solution": "",
+        "result": ""
       },
       {
         "image": "",
@@ -293,6 +363,316 @@
         "problem": "Manual signing and sharing of test builds consumes valuable developer time.",
         "solution": "Created a robust CI/CD template that builds APKs and uploads them to releases on every push.",
         "result": "Simplified distribution of nightly builds for collaborative projects."
+      },
+      {
+        "image": "",
+        "title": "Frogo AdMob",
+        "category": "Open Source",
+        "link": "https://github.com/amirisback/frogo-admob",
+        "description": "An Android library that simplifies banner, interstitial, and rewarded ads from Google Mobile Ads.",
+        "problem": "",
+        "solution": "",
+        "result": ""
+      },
+      {
+        "image": "",
+        "title": "Nutrition Framework",
+        "category": "Open Source",
+        "link": "https://github.com/amirisback/nutrition-framework",
+        "description": "An Android framework generator for nutrition apps, with a copyright certificate from Kemdiktisaintek.",
+        "problem": "",
+        "solution": "",
+        "result": ""
+      },
+      {
+        "image": "",
+        "title": "Finpro Management System",
+        "category": "Open Source",
+        "link": "https://github.com/amirisback/finpro",
+        "description": "A web and Android thesis management system for supervision, evaluation, and examinations.",
+        "problem": "",
+        "solution": "",
+        "result": ""
+      },
+      {
+        "image": "",
+        "title": "De Knappe: Online Exam",
+        "category": "Open Source",
+        "link": "https://github.com/amirisback/de-knappe",
+        "description": "An online exam and remedial platform for schools and educational institutions.",
+        "problem": "",
+        "solution": "",
+        "result": ""
+      },
+      {
+        "image": "",
+        "title": "Android Libraries",
+        "category": "Open Source",
+        "link": "https://github.com/amirisback",
+        "description": "A collection of modular Android libraries and SDKs that speed up app development.",
+        "problem": "",
+        "solution": "",
+        "result": ""
+      },
+      {
+        "image": "/images/portfolio-landing-page-single-page.webp",
+        "title": "KopiTetes Pro: Landing Page",
+        "category": "Demo",
+        "link": "https://landing-page-single-page-three.vercel.app",
+        "description": "A single-page landing page with one offer and one call to action for visitors arriving from ads.",
+        "problem": "",
+        "solution": "",
+        "result": ""
+      },
+      {
+        "image": "/images/portfolio-company-profile.webp",
+        "title": "PT Arka Konstruksi Nusantara: Company Profile",
+        "category": "Demo",
+        "link": "https://company-profile-bay.vercel.app",
+        "description": "A construction company profile covering services, team, legal credentials, and contacts for corporate clients.",
+        "problem": "",
+        "solution": "",
+        "result": ""
+      },
+      {
+        "image": "/images/portfolio-katalog-digital-showcase.webp",
+        "title": "KaryaJahit Konveksi: Digital Catalog",
+        "category": "Demo",
+        "link": "https://katalog-digital-showcase.vercel.app",
+        "description": "A garment catalog with specifications, variants, price estimates, and ordering through WhatsApp.",
+        "problem": "",
+        "solution": "",
+        "result": ""
+      },
+      {
+        "image": "/images/portfolio-e-commerce-toko-online.webp",
+        "title": "Sora Botanica: Online Store",
+        "category": "Demo",
+        "link": "https://e-commerce-toko-online.vercel.app",
+        "description": "A skincare store with a shopping cart, shipping calculation, and payment flow.",
+        "problem": "",
+        "solution": "",
+        "result": ""
+      },
+      {
+        "image": "/images/portfolio-website-booking-reservasi.webp",
+        "title": "Villa Arunika Ubud: Booking",
+        "category": "Demo",
+        "link": "https://website-booking-reservasi.vercel.app",
+        "description": "A villa booking site with an availability calendar, unit selection, and deposit confirmation.",
+        "problem": "",
+        "solution": "",
+        "result": ""
+      },
+      {
+        "image": "/images/portfolio-portofolio.webp",
+        "title": "RuangNara Studio: Portfolio",
+        "category": "Demo",
+        "link": "https://portofolio-tau-tan.vercel.app",
+        "description": "An architecture studio portfolio with a project gallery, case studies, and testimonials.",
+        "problem": "",
+        "solution": "",
+        "result": ""
+      },
+      {
+        "image": "/images/portfolio-microsite-link-in-bio.webp",
+        "title": "Kedai Kopi Senja: Link-in-Bio",
+        "category": "Demo",
+        "link": "https://microsite-link-in-bio.vercel.app",
+        "description": "A compact social bio page that gathers the menu, promos, location, WhatsApp, and marketplaces.",
+        "problem": "",
+        "solution": "",
+        "result": ""
+      },
+      {
+        "image": "/images/portfolio-event-undangan-digital.webp",
+        "title": "Temu Karya Kreatif 2027: Digital Invitation",
+        "category": "Demo",
+        "link": "https://event-undangan-digital.vercel.app",
+        "description": "An event site with a schedule, venue map, RSVP form, and ticketing.",
+        "problem": "",
+        "solution": "",
+        "result": ""
+      },
+      {
+        "image": "/images/portfolio-blog-portal-media-berita.webp",
+        "title": "Jurnal Nusantara: News Portal",
+        "category": "Demo",
+        "link": "https://blog-portal-media-berita.vercel.app",
+        "description": "A news portal with categorized articles, search, and a search-engine-friendly structure.",
+        "problem": "",
+        "solution": "",
+        "result": ""
+      },
+      {
+        "image": "/images/portfolio-e-learning-lms.webp",
+        "title": "KelasMaju Akademi: E-Learning",
+        "category": "Demo",
+        "link": "https://e-learning-lms-six.vercel.app",
+        "description": "An online course platform with video and PDF lessons, quizzes, progress tracking, and certificates.",
+        "problem": "",
+        "solution": "",
+        "result": ""
+      },
+      {
+        "image": "/images/portfolio-membership-komunitas-forum.webp",
+        "title": "LingkarKarya Club: Membership and Forum",
+        "category": "Demo",
+        "link": "https://membership-komunitas-forum.vercel.app",
+        "description": "A community site with a member area, exclusive paid content, and discussion spaces.",
+        "problem": "",
+        "solution": "",
+        "result": ""
+      },
+      {
+        "image": "/images/portfolio-directory-listing.webp",
+        "title": "KosLokal.id: Rental Directory",
+        "category": "Demo",
+        "link": "https://directory-listing-alpha.vercel.app",
+        "description": "A boarding house directory with search and filters by location and category.",
+        "problem": "",
+        "solution": "",
+        "result": ""
+      },
+      {
+        "image": "/images/portfolio-marketplace-multi-vendor.webp",
+        "title": "PasarKarya Nusantara: Marketplace",
+        "category": "Demo",
+        "link": "https://marketplace-multi-vendor.vercel.app",
+        "description": "A multi-vendor marketplace with centralized payments and transaction commissions.",
+        "problem": "",
+        "solution": "",
+        "result": ""
+      },
+      {
+        "image": "/images/portfolio-web-app-saas.webp",
+        "title": "KasirKilat: SaaS App",
+        "category": "Demo",
+        "link": "https://web-app-saas-theta.vercel.app",
+        "description": "A subscription point-of-sale and operations dashboard that runs in the browser.",
+        "problem": "",
+        "solution": "",
+        "result": ""
+      },
+      {
+        "image": "/images/portfolio-knowledge-base-wiki.webp",
+        "title": "KopiKini Partner Guide: Knowledge Base",
+        "category": "Demo",
+        "link": "https://knowledge-base-wiki.vercel.app",
+        "description": "A searchable hub for store guides, FAQs, and standard operating procedures.",
+        "problem": "",
+        "solution": "",
+        "result": ""
+      },
+      {
+        "image": "/images/portfolio-institusi-non-profit-donasi.webp",
+        "title": "Yayasan Cahaya Ilmu Nusantara: Donations",
+        "category": "Demo",
+        "link": "https://institusi-non-profit-donasi.vercel.app",
+        "description": "A foundation site with its profile, financial transparency reports, announcements, and a donation form.",
+        "problem": "",
+        "solution": "",
+        "result": ""
+      },
+      {
+        "image": "/images/portfolio-konveksi-seragam-jersey-custom.webp",
+        "title": "Custom Uniforms and Jerseys",
+        "category": "Demo",
+        "link": "https://konveksi-seragam-jersey-custom.vercel.app",
+        "description": "A uniform and jersey catalog with fabrics, size charts, wholesale pricing, and order estimates.",
+        "problem": "",
+        "solution": "",
+        "result": ""
+      },
+      {
+        "image": "/images/portfolio-katering-bento-box-tumpeng-event.webp",
+        "title": "Bento Box and Tumpeng Catering",
+        "category": "Demo",
+        "link": "https://katering-bento-box-tumpeng-event.vercel.app",
+        "description": "A catering catalog with per-person menu packages, side dish options, and a guest calculator.",
+        "problem": "",
+        "solution": "",
+        "result": ""
+      },
+      {
+        "image": "/images/portfolio-percetakan-packaging-stiker-umkm.webp",
+        "title": "Packaging and Sticker Printing",
+        "category": "Demo",
+        "link": "https://percetakan-packaging-stiker-umkm.vercel.app",
+        "description": "A printing catalog with materials, sizes, finishes, and a price calculator.",
+        "problem": "",
+        "solution": "",
+        "result": ""
+      },
+      {
+        "image": "/images/portfolio-workshop-furnitur-kayu-kitchen-set-custom.webp",
+        "title": "Wood Furniture and Kitchen Set Workshop",
+        "category": "Demo",
+        "link": "https://workshop-furnitur-kayu-kitchen-set.vercel.app",
+        "description": "A custom furniture catalog with wood specifications, finish samples, initial estimates, and survey booking.",
+        "problem": "",
+        "solution": "",
+        "result": ""
+      },
+      {
+        "image": "/images/portfolio-hampers-lebaran-corporate-gift.webp",
+        "title": "Eid Hampers and Corporate Gifts",
+        "category": "Demo",
+        "link": "https://hampers-lebaran-corporate-gift.vercel.app",
+        "description": "A tiered hampers catalog with company branding, pre-order quotas, and quotation requests.",
+        "problem": "",
+        "solution": "",
+        "result": ""
+      },
+      {
+        "image": "/images/portfolio-brand-fashion-lokal.webp",
+        "title": "Local Fashion Brand",
+        "category": "Demo",
+        "link": "https://brand-fashion-lokal.vercel.app",
+        "description": "A fashion store with stock information, size guides, bundles, and shipping calculation.",
+        "problem": "",
+        "solution": "",
+        "result": ""
+      },
+      {
+        "image": "/images/portfolio-brand-skincare-body-care-d2c.webp",
+        "title": "Skincare and Body Care Brand",
+        "category": "Demo",
+        "link": "https://brand-skincare-body-care-d2c.vercel.app",
+        "description": "A skincare store with skin-type filters, routine bundles, reviews, and subscriptions.",
+        "problem": "",
+        "solution": "",
+        "result": ""
+      },
+      {
+        "image": "/images/portfolio-makanan-kemasan-kopi-roastery.webp",
+        "title": "Packaged Food and Coffee Roastery",
+        "category": "Demo",
+        "link": "https://makanan-kemasan-kopi-roastery.vercel.app",
+        "description": "A roastery and packaged food store with weight and grind options, batch stock, and monthly subscriptions.",
+        "problem": "",
+        "solution": "",
+        "result": ""
+      },
+      {
+        "image": "/images/portfolio-produk-kerajinan-dekorasi-rumah.webp",
+        "title": "Crafts and Home Decor",
+        "category": "Demo",
+        "link": "https://produk-kerajinan-dekorasi-rumah.vercel.app",
+        "description": "A store for candles, ceramics, and knit bags with weight estimates, wooden crating, and shipping.",
+        "problem": "",
+        "solution": "",
+        "result": ""
+      },
+      {
+        "image": "/images/portfolio-aksesori-gadget-casing-hp.webp",
+        "title": "Gadget Accessories and Phone Cases",
+        "category": "Demo",
+        "link": "https://aksesori-gadget-casing-hp.vercel.app",
+        "description": "An accessories store with phone model filters, design variants, bundles, and flash sales.",
+        "problem": "",
+        "solution": "",
+        "result": ""
       }
     ]
   },
@@ -462,6 +842,9 @@
     "businessPlan": "Business Plan",
     "partnershipProposal": "Partnership Proposal",
     "heroBadgeBusinessPlan": "🚀 Explore Play Store & AdMob Partnership Proposal",
-    "navBusinessPlan": "Business Plan"
+    "navBusinessPlan": "Business Plan",
+    "demoSites": "Demo Sites",
+    "demoSitesNote": "Working examples with sample brands, showing the kinds of websites we can build.",
+    "showAll": "Show all"
   }
 }

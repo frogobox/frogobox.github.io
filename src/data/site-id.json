@@ -195,6 +195,56 @@
         "result": "Mendorong perencanaan yang bijaksana dan pelacakan kebiasaan di kalangan pengguna aktif."
       },
       {
+        "image": "/images/portfolio-kulapos.webp",
+        "title": "KulaPOS",
+        "category": "Website",
+        "link": "https://kasir-web-seven.vercel.app/",
+        "description": "Aplikasi kasir (POS) berbasis web yang cepat dan responsif untuk kedai kopi dan usaha kuliner.",
+        "problem": "",
+        "solution": "",
+        "result": ""
+      },
+      {
+        "image": "/images/portfolio-life-calculator-financial.webp",
+        "title": "Life Calculator Financial",
+        "category": "Website",
+        "link": "https://financial-math-amir.vercel.app/",
+        "description": "Kalkulator finansial dan bisnis sesuai regulasi Indonesia: BEP, BPHTB, KPR, bunga majemuk, dan depresiasi.",
+        "problem": "",
+        "solution": "",
+        "result": ""
+      },
+      {
+        "image": "/images/portfolio-rs-ambulatory-care.webp",
+        "title": "RS Ambulatory Care",
+        "category": "Website",
+        "link": "https://ambulatory-fawn.vercel.app/",
+        "description": "Situs layanan rawat jalan dokter hewan, dari klinik sampai kunjungan ke rumah, lengkap dengan pemilihan dokter dan jadwal.",
+        "problem": "",
+        "solution": "",
+        "result": ""
+      },
+      {
+        "image": "/images/portfolio-magic-clipper-ai.webp",
+        "title": "Magic Clipper AI",
+        "category": "Website",
+        "link": "https://clipper-magic.vercel.app/",
+        "description": "Alat web untuk memotong video menjadi klip dan memprosesnya secara otomatis dengan AI.",
+        "problem": "",
+        "solution": "",
+        "result": ""
+      },
+      {
+        "image": "/images/portfolio-docuflip.webp",
+        "title": "DocuFlip",
+        "category": "Website",
+        "link": "https://docuflip.vercel.app/",
+        "description": "Pembaca PDF di browser dengan efek membalik halaman seperti buku fisik.",
+        "problem": "",
+        "solution": "",
+        "result": ""
+      },
+      {
         "image": "/images/app-icon-kpop.png",
         "title": "K-Pop Demon Hunter Piano Tiles",
         "category": "Mobile Apps",
@@ -233,6 +283,26 @@
         "problem": "Penggemar musik dansa menginginkan game ritme khusus untuk trek pop retro.",
         "solution": "Membuat antarmuka neon-gelap bergaya yang bertema seputar gerakan dansa klasik.",
         "result": "Dinilai sangat tinggi oleh para pemain nostalgia secara global."
+      },
+      {
+        "image": "",
+        "title": "KoinWorks",
+        "category": "Mobile Apps",
+        "link": "https://play.google.com/store/search?q=koinworks&c=apps&hl=id",
+        "description": "Aplikasi finansial KoinWorks. Muhammad Faisal Amir ikut mengembangkan modul pinjaman P2P, onboarding KYC, dan finansial.",
+        "problem": "",
+        "solution": "",
+        "result": ""
+      },
+      {
+        "image": "",
+        "title": "SJI (School of Journalism Indonesia)",
+        "category": "Mobile Apps",
+        "link": "https://play.google.com/store/apps/details?id=com.qomunal.sji",
+        "description": "Aplikasi Android native untuk belajar jurnalisme digital, dibangun dengan arsitektur Kotlin modular.",
+        "problem": "",
+        "solution": "",
+        "result": ""
       },
       {
         "image": "",
@@ -293,6 +363,316 @@
         "problem": "Penandatanganan manual dan pembagian build pengujian memakan waktu pengembang yang berharga.",
         "solution": "Membuat template CI/CD kuat yang membangun APK dan mengunggahnya ke rilis pada setiap push.",
         "result": "Menyederhanakan distribusi build harian untuk proyek kolaboratif."
+      },
+      {
+        "image": "",
+        "title": "Frogo AdMob",
+        "category": "Open Source",
+        "link": "https://github.com/amirisback/frogo-admob",
+        "description": "Pustaka Android untuk memasang iklan banner, interstitial, dan rewarded dari Google Mobile Ads dengan cepat.",
+        "problem": "",
+        "solution": "",
+        "result": ""
+      },
+      {
+        "image": "",
+        "title": "Nutrition Framework",
+        "category": "Open Source",
+        "link": "https://github.com/amirisback/nutrition-framework",
+        "description": "Generator framework aplikasi gizi berbasis Android dengan sertifikat Hak Cipta dari Kemdiktisaintek.",
+        "problem": "",
+        "solution": "",
+        "result": ""
+      },
+      {
+        "image": "",
+        "title": "Finpro Management System",
+        "category": "Open Source",
+        "link": "https://github.com/amirisback/finpro",
+        "description": "Sistem manajemen skripsi berbasis web dan Android untuk bimbingan, evaluasi, dan sidang.",
+        "problem": "",
+        "solution": "",
+        "result": ""
+      },
+      {
+        "image": "",
+        "title": "De Knappe: Online Exam",
+        "category": "Open Source",
+        "link": "https://github.com/amirisback/de-knappe",
+        "description": "Platform ujian online dan remedial untuk sekolah dan institusi pendidikan.",
+        "problem": "",
+        "solution": "",
+        "result": ""
+      },
+      {
+        "image": "",
+        "title": "Android Library",
+        "category": "Open Source",
+        "link": "https://github.com/amirisback",
+        "description": "Kumpulan pustaka dan SDK Android modular untuk mempercepat pengembangan aplikasi.",
+        "problem": "",
+        "solution": "",
+        "result": ""
+      },
+      {
+        "image": "/images/portfolio-landing-page-single-page.webp",
+        "title": "KopiTetes Pro: Landing Page",
+        "category": "Demo",
+        "link": "https://landing-page-single-page-three.vercel.app",
+        "description": "Landing page satu halaman dengan satu penawaran dan satu ajakan bertindak untuk pengunjung dari iklan.",
+        "problem": "",
+        "solution": "",
+        "result": ""
+      },
+      {
+        "image": "/images/portfolio-company-profile.webp",
+        "title": "PT Arka Konstruksi Nusantara: Profil Perusahaan",
+        "category": "Demo",
+        "link": "https://company-profile-bay.vercel.app",
+        "description": "Profil perusahaan konstruksi berisi layanan, tim, legalitas, dan kontak untuk calon klien korporat.",
+        "problem": "",
+        "solution": "",
+        "result": ""
+      },
+      {
+        "image": "/images/portfolio-katalog-digital-showcase.webp",
+        "title": "KaryaJahit Konveksi: Katalog Digital",
+        "category": "Demo",
+        "link": "https://katalog-digital-showcase.vercel.app",
+        "description": "Katalog produk konveksi dengan spesifikasi, varian, estimasi harga, dan pemesanan lewat WhatsApp.",
+        "problem": "",
+        "solution": "",
+        "result": ""
+      },
+      {
+        "image": "/images/portfolio-e-commerce-toko-online.webp",
+        "title": "Sora Botanica: Toko Online",
+        "category": "Demo",
+        "link": "https://e-commerce-toko-online.vercel.app",
+        "description": "Toko online skincare dengan keranjang belanja, hitung ongkir, dan alur pembayaran.",
+        "problem": "",
+        "solution": "",
+        "result": ""
+      },
+      {
+        "image": "/images/portfolio-website-booking-reservasi.webp",
+        "title": "Villa Arunika Ubud: Reservasi",
+        "category": "Demo",
+        "link": "https://website-booking-reservasi.vercel.app",
+        "description": "Situs reservasi villa dengan kalender ketersediaan, pilihan unit, dan konfirmasi uang muka.",
+        "problem": "",
+        "solution": "",
+        "result": ""
+      },
+      {
+        "image": "/images/portfolio-portofolio.webp",
+        "title": "RuangNara Studio: Portofolio",
+        "category": "Demo",
+        "link": "https://portofolio-tau-tan.vercel.app",
+        "description": "Portofolio studio arsitektur dengan galeri karya, studi kasus, dan testimoni.",
+        "problem": "",
+        "solution": "",
+        "result": ""
+      },
+      {
+        "image": "/images/portfolio-microsite-link-in-bio.webp",
+        "title": "Kedai Kopi Senja: Link-in-Bio",
+        "category": "Demo",
+        "link": "https://microsite-link-in-bio.vercel.app",
+        "description": "Halaman ringkas untuk bio media sosial: menu, promo, lokasi, WhatsApp, dan marketplace di satu tempat.",
+        "problem": "",
+        "solution": "",
+        "result": ""
+      },
+      {
+        "image": "/images/portfolio-event-undangan-digital.webp",
+        "title": "Temu Karya Kreatif 2027: Undangan Digital",
+        "category": "Demo",
+        "link": "https://event-undangan-digital.vercel.app",
+        "description": "Situs acara dengan rundown, peta lokasi, formulir RSVP, dan pembelian tiket.",
+        "problem": "",
+        "solution": "",
+        "result": ""
+      },
+      {
+        "image": "/images/portfolio-blog-portal-media-berita.webp",
+        "title": "Jurnal Nusantara: Portal Berita",
+        "category": "Demo",
+        "link": "https://blog-portal-media-berita.vercel.app",
+        "description": "Portal berita dengan artikel per kategori, pencarian, dan struktur yang ramah mesin pencari.",
+        "problem": "",
+        "solution": "",
+        "result": ""
+      },
+      {
+        "image": "/images/portfolio-e-learning-lms.webp",
+        "title": "KelasMaju Akademi: E-Learning",
+        "category": "Demo",
+        "link": "https://e-learning-lms-six.vercel.app",
+        "description": "Platform kelas online dengan materi video dan PDF, kuis, progres belajar, dan sertifikat.",
+        "problem": "",
+        "solution": "",
+        "result": ""
+      },
+      {
+        "image": "/images/portfolio-membership-komunitas-forum.webp",
+        "title": "LingkarKarya Club: Membership dan Forum",
+        "category": "Demo",
+        "link": "https://membership-komunitas-forum.vercel.app",
+        "description": "Situs komunitas dengan area anggota, konten eksklusif berbayar, dan ruang diskusi.",
+        "problem": "",
+        "solution": "",
+        "result": ""
+      },
+      {
+        "image": "/images/portfolio-directory-listing.webp",
+        "title": "KosLokal.id: Direktori Kos",
+        "category": "Demo",
+        "link": "https://directory-listing-alpha.vercel.app",
+        "description": "Direktori kos dengan pencarian serta filter lokasi dan kategori.",
+        "problem": "",
+        "solution": "",
+        "result": ""
+      },
+      {
+        "image": "/images/portfolio-marketplace-multi-vendor.webp",
+        "title": "PasarKarya Nusantara: Marketplace",
+        "category": "Demo",
+        "link": "https://marketplace-multi-vendor.vercel.app",
+        "description": "Marketplace banyak penjual dengan pembayaran terpusat dan skema komisi transaksi.",
+        "problem": "",
+        "solution": "",
+        "result": ""
+      },
+      {
+        "image": "/images/portfolio-web-app-saas.webp",
+        "title": "KasirKilat: Aplikasi SaaS",
+        "category": "Demo",
+        "link": "https://web-app-saas-theta.vercel.app",
+        "description": "Aplikasi kasir dan dasbor operasional berlangganan yang berjalan langsung di browser.",
+        "problem": "",
+        "solution": "",
+        "result": ""
+      },
+      {
+        "image": "/images/portfolio-knowledge-base-wiki.webp",
+        "title": "Panduan Mitra KopiKini: Knowledge Base",
+        "category": "Demo",
+        "link": "https://knowledge-base-wiki.vercel.app",
+        "description": "Pusat panduan, FAQ, dan SOP gerai yang mudah dicari.",
+        "problem": "",
+        "solution": "",
+        "result": ""
+      },
+      {
+        "image": "/images/portfolio-institusi-non-profit-donasi.webp",
+        "title": "Yayasan Cahaya Ilmu Nusantara: Donasi",
+        "category": "Demo",
+        "link": "https://institusi-non-profit-donasi.vercel.app",
+        "description": "Situs yayasan dengan profil lembaga, laporan transparansi dana, pengumuman, dan formulir donasi.",
+        "problem": "",
+        "solution": "",
+        "result": ""
+      },
+      {
+        "image": "/images/portfolio-konveksi-seragam-jersey-custom.webp",
+        "title": "Konveksi Seragam dan Jersey Custom",
+        "category": "Demo",
+        "link": "https://konveksi-seragam-jersey-custom.vercel.app",
+        "description": "Katalog seragam dan jersey dengan pilihan bahan, tabel ukuran, harga grosir, dan estimasi pesanan.",
+        "problem": "",
+        "solution": "",
+        "result": ""
+      },
+      {
+        "image": "/images/portfolio-katering-bento-box-tumpeng-event.webp",
+        "title": "Katering Bento Box dan Tumpeng",
+        "category": "Demo",
+        "link": "https://katering-bento-box-tumpeng-event.vercel.app",
+        "description": "Katalog katering dengan paket menu per orang, pilihan lauk, dan kalkulator jumlah tamu.",
+        "problem": "",
+        "solution": "",
+        "result": ""
+      },
+      {
+        "image": "/images/portfolio-percetakan-packaging-stiker-umkm.webp",
+        "title": "Percetakan Packaging dan Stiker UMKM",
+        "category": "Demo",
+        "link": "https://percetakan-packaging-stiker-umkm.vercel.app",
+        "description": "Katalog percetakan dengan pilihan material, ukuran, finishing, dan kalkulator harga.",
+        "problem": "",
+        "solution": "",
+        "result": ""
+      },
+      {
+        "image": "/images/portfolio-workshop-furnitur-kayu-kitchen-set-custom.webp",
+        "title": "Workshop Furnitur Kayu dan Kitchen Set",
+        "category": "Demo",
+        "link": "https://workshop-furnitur-kayu-kitchen-set.vercel.app",
+        "description": "Katalog furnitur custom dengan spesifikasi kayu, contoh finishing, estimasi awal, dan jadwal survei.",
+        "problem": "",
+        "solution": "",
+        "result": ""
+      },
+      {
+        "image": "/images/portfolio-hampers-lebaran-corporate-gift.webp",
+        "title": "Hampers Lebaran dan Corporate Gift",
+        "category": "Demo",
+        "link": "https://hampers-lebaran-corporate-gift.vercel.app",
+        "description": "Katalog hampers bertingkat dengan opsi logo perusahaan, kuota pre-order, dan permintaan penawaran.",
+        "problem": "",
+        "solution": "",
+        "result": ""
+      },
+      {
+        "image": "/images/portfolio-brand-fashion-lokal.webp",
+        "title": "Brand Fashion Lokal",
+        "category": "Demo",
+        "link": "https://brand-fashion-lokal.vercel.app",
+        "description": "Toko online fashion dengan info stok, panduan ukuran, paket bundling, dan hitung ongkir.",
+        "problem": "",
+        "solution": "",
+        "result": ""
+      },
+      {
+        "image": "/images/portfolio-brand-skincare-body-care-d2c.webp",
+        "title": "Brand Skincare dan Body Care",
+        "category": "Demo",
+        "link": "https://brand-skincare-body-care-d2c.vercel.app",
+        "description": "Toko online skincare dengan filter jenis kulit, paket rutin, ulasan, dan langganan.",
+        "problem": "",
+        "solution": "",
+        "result": ""
+      },
+      {
+        "image": "/images/portfolio-makanan-kemasan-kopi-roastery.webp",
+        "title": "Makanan Kemasan dan Kopi Roastery",
+        "category": "Demo",
+        "link": "https://makanan-kemasan-kopi-roastery.vercel.app",
+        "description": "Toko kopi sangrai dan makanan kemasan dengan pilihan berat, gilingan, stok per batch, dan langganan bulanan.",
+        "problem": "",
+        "solution": "",
+        "result": ""
+      },
+      {
+        "image": "/images/portfolio-produk-kerajinan-dekorasi-rumah.webp",
+        "title": "Kerajinan dan Dekorasi Rumah",
+        "category": "Demo",
+        "link": "https://produk-kerajinan-dekorasi-rumah.vercel.app",
+        "description": "Toko online lilin, keramik, dan tas rajut dengan estimasi berat, opsi packing kayu, dan ongkir.",
+        "problem": "",
+        "solution": "",
+        "result": ""
+      },
+      {
+        "image": "/images/portfolio-aksesori-gadget-casing-hp.webp",
+        "title": "Aksesori Gadget dan Casing HP",
+        "category": "Demo",
+        "link": "https://aksesori-gadget-casing-hp.vercel.app",
+        "description": "Toko aksesori dengan filter tipe HP, varian desain, paket bundling, dan flash sale.",
+        "problem": "",
+        "solution": "",
+        "result": ""
       }
     ]
   },
@@ -462,6 +842,9 @@
     "businessPlan": "Proposal Bisnis",
     "partnershipProposal": "Proposal Kemitraan",
     "heroBadgeBusinessPlan": "🚀 Pelajari Proposal Kemitraan Play Store & AdMob",
-    "navBusinessPlan": "Proposal Bisnis"
+    "navBusinessPlan": "Proposal Bisnis",
+    "demoSites": "Situs Demo",
+    "demoSitesNote": "Contoh yang bisa dicoba, memakai merek contoh, untuk menunjukkan jenis situs yang bisa kami bangun.",
+    "showAll": "Tampilkan semua"
   }
 }
