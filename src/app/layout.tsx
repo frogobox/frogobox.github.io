@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Hanken_Grotesk, Marcellus } from "next/font/google";
+import { Hanken_Grotesk, Jost } from "next/font/google";
 import ServiceWorker from "@/components/ServiceWorker";
 import { getSiteMeta } from "@/lib/getData";
 import "./globals.css";
@@ -10,9 +10,8 @@ const body = Hanken_Grotesk({
   display: "swap",
 });
 
-const heading = Marcellus({
+const heading = Jost({
   variable: "--font-heading",
-  weight: "400",
   subsets: ["latin"],
   display: "swap",
 });

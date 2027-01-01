@@ -25,9 +25,8 @@ Token ada di `src/app/globals.css`. Jangan memakai kelas warna bawaan Tailwind (
 
 ## 2. Tipografi
 
-- **Marcellus** (`.display`): judul dan nama. Hanya satu ketebalan; jangan ditebalkan.
+- **Jost** (`.display`): judul dan nama. Ketebalan 300 untuk ukuran besar, 400 untuk ukuran kecil; jangan ditebalkan.
 - **Hanken Grotesk**: isi, tombol, label, formulir.
-- Angka `1` dan `0` pada Marcellus mirip huruf `I` dan `O`. Judul atau kutipan yang memuat angka penting memakai Hanken Grotesk.
 - Skala: `.display-xl` (hero, CTA), `.display-lg` (judul bagian), `.display-md` (judul butir).
 - Tanpa label kecil huruf kapital di atas judul bagian.
 - Jangan memakai karakter em dash.

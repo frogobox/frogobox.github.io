@@ -294,7 +294,7 @@ export default function BusinessPlanPage() {
         >
           <div className="space-y-2">
             <span className="text-xs font-bold uppercase tracking-wider text-brass-400">Pilar Kerjasama</span>
-            <h2 className="text-2xl sm:text-3xl font-medium tracking-tight text-white">
+            <h2 className="text-2xl sm:text-3xl display text-white">
               Sinergi Pemilik Akun (Pihak 1) & Operator Teknis (Pihak 2)
             </h2>
             <p className="text-sm text-ink-300">
@@ -414,7 +414,7 @@ export default function BusinessPlanPage() {
         >
           <div className="space-y-2">
             <span className="text-xs font-bold uppercase tracking-wider text-ink-300">Proyeksi Finansial</span>
-            <h2 className="text-2xl sm:text-3xl font-medium tracking-tight text-white">
+            <h2 className="text-2xl sm:text-3xl display text-white">
               Estimasi Penghasilan Berdasarkan Unduhan (AdMob)
             </h2>
             <p className="text-sm text-ink-300">
@@ -511,7 +511,7 @@ export default function BusinessPlanPage() {
         >
           <div className="space-y-2">
             <span className="text-xs font-bold uppercase tracking-wider text-brass-400">Track Record & Validasi</span>
-            <h2 className="text-2xl sm:text-3xl font-medium tracking-tight text-white">
+            <h2 className="text-2xl sm:text-3xl display text-white">
               Bukti Nyata Performa: Google AdMob & Play Store
             </h2>
             <p className="text-sm text-ink-300">
@@ -619,7 +619,7 @@ export default function BusinessPlanPage() {
             <span className="text-xs font-bold uppercase tracking-wider text-brass-400">
               Standard Operating Procedure
             </span>
-            <h2 className="text-2xl sm:text-3xl font-medium tracking-tight text-white">6 Tahapan Alur Kerja Kerjasama</h2>
+            <h2 className="text-2xl sm:text-3xl display text-white">6 Tahapan Alur Kerja Kerjasama</h2>
             <p className="text-sm text-ink-300">
               Langkah terstruktur dari pembukaan akun hingga penerimaan bagi hasil rutin.
             </p>
@@ -727,7 +727,7 @@ export default function BusinessPlanPage() {
             <span className="text-xs font-bold uppercase tracking-wider text-brass-400">
               Proteksi & Jaminan Investor
             </span>
-            <h2 className="text-2xl sm:text-3xl font-medium tracking-tight text-white">
+            <h2 className="text-2xl sm:text-3xl display text-white">
               Garansi Keamanan 200% ($50 USD): Zero Financial Risk
             </h2>
             <p className="text-sm text-ink-300">
@@ -804,7 +804,7 @@ export default function BusinessPlanPage() {
         >
           <div className="space-y-2">
             <span className="text-xs font-bold uppercase tracking-wider text-ink-300">Tools Interaktif</span>
-            <h2 className="text-2xl sm:text-3xl font-medium tracking-tight text-white">
+            <h2 className="text-2xl sm:text-3xl display text-white">
               Simulasi Interaktif Profit Sharing 50:50
             </h2>
             <p className="text-sm text-ink-300">
@@ -927,7 +927,7 @@ export default function BusinessPlanPage() {
         >
           <div className="space-y-2">
             <span className="text-xs font-bold uppercase tracking-wider text-brass-400">Tanya Jawab Kemitraan</span>
-            <h2 className="text-2xl sm:text-3xl font-medium tracking-tight text-white">Pertanyaan yang Sering Diajukan (FAQ)</h2>
+            <h2 className="text-2xl sm:text-3xl display text-white">Pertanyaan yang Sering Diajukan (FAQ)</h2>
             <p className="text-sm text-ink-300">Jawaban transparan untuk semua pertanyaan calon mitra investor.</p>
           </div>
 

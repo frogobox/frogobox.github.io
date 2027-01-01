@@ -3,7 +3,7 @@
 /* ===== TAILWIND v4 THEME & TOKENS ===== */
 @theme inline {
   --font-sans: var(--font-body), system-ui, sans-serif;
-  --font-display: var(--font-heading), Georgia, serif;
+  --font-display: var(--font-heading), system-ui, sans-serif;
 }
 
 @theme {
@@ -133,14 +133,16 @@ section[id] {
 
 .display-xl {
   font-size: clamp(2.375rem, 5.4vw, 5rem);
+  font-weight: 300;
   line-height: 1.06;
   letter-spacing: -0.02em;
 }
 
 .display-lg {
   font-size: clamp(2rem, 4vw, 3.5rem);
+  font-weight: 300;
   line-height: 1.1;
-  letter-spacing: -0.015em;
+  letter-spacing: -0.02em;
 }
 
 .display-md {
